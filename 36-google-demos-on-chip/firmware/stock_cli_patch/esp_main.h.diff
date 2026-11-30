@@ -1,0 +1,12 @@
+--- firmware/stock_person_detection/main/esp_main.h	2026-11-29 23:15:49
++++ firmware/stock_cli/main/esp_main.h	2026-11-29 23:44:42
+@@ -28,6 +28,9 @@
+ #define CLI_ONLY_INFERENCE 1
+ #endif
+ 
++// Episode 36: Google's documented no-camera mode (README: "define CLI_ONLY_INFERENCE 1")
++#define CLI_ONLY_INFERENCE 1
++
+ // Enable this to get cpu stats
+ #define COLLECT_CPU_STATS 1
+ 

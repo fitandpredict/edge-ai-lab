@@ -1,0 +1,5 @@
+dependencies:
+  espressif/esp-tflite-micro:
+    version: "*"
+    override_path: "../../../esp-tflite-micro"   # clone espressif/esp-tflite-micro @ 3d0b461 next to firmware/
+  espressif/esp32-camera: ">=2.0.15,<3.0.0"

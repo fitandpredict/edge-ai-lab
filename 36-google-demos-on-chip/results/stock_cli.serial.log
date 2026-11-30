@@ -1,0 +1,210 @@
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x15 (USB_UART_CHIP_RESET),boot:0x8 (SPI_FAST_FLASH_BOOT)
+Saved PC:0x420091b3
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x1734
+load:0x403c8700,len:0x4
+load:0x403c8704,len:0xe88
+load:0x403cb700,len:0x3168
+entry 0x403c894c
+I (26) boot: ESP-IDF 51fca9ad 2nd stage bootloader
+I (27) boot: compile time Nov 29 2026 23:45:44
+I (27) boot: Multicore bootloader
+I (27) boot: chip revision: v0.2
+I (27) boot: efuse block revision: v1.4
+I (27) qio_mode: Enabling default flash chip QIO
+I (27) boot.esp32s3: Boot SPI Speed : 80MHz
+I (28) boot.esp32s3: SPI Mode       : QIO
+I (28) boot.esp32s3: SPI Flash Size : 8MB
+I (28) boot: Enabling RNG early entropy source...
+I (28) boot: Partition Table:
+I (28) boot: ## Label            Usage          Type ST Offset   Length
+I (29) boot:  0 nvs              WiFi data        01 02 0000d000 00006000
+I (29) boot:  1 otadata          OTA data         01 00 00013000 00002000
+I (29) boot:  2 phy_init         RF data          01 01 00015000 00001000
+I (30) boot:  3 ota_0            OTA app          00 10 00020000 001e0000
+I (30) boot:  4 ota_1            OTA app          00 11 00200000 001e0000
+I (31) boot: End of partition table
+I (31) esp_image: segment 0: paddr=00020020 vaddr=3c040020 size=6e82ch (452652) map
+I (99) esp_image: segment 1: paddr=0008e854 vaddr=3fc93b00 size=017c4h (  6084) load
+I (100) esp_image: segment 2: paddr=00090020 vaddr=42000020 size=3393ch (211260) map
+I (132) esp_image: segment 3: paddr=000c3964 vaddr=3fc952c4 size=01a5ch (  6748) load
+I (133) esp_image: segment 4: paddr=000c53c8 vaddr=40374000 size=0fa80h ( 64128) load
+I (146) esp_image: segment 5: paddr=000d4e50 vaddr=50000000 size=0001ch (    28) load
+I (152) boot: Loaded app from partition at offset 0x20000
+I (152) boot: Disabling RNG early entropy source...
+I (153) octal_psram: vendor id    : 0x0d (AP)
+I (153) octal_psram: dev id       : 0x02 (generation 3)
+I (154) octal_psram: density      : 0x03 (64 Mbit)
+I (154) octal_psram: good-die     : 0x01 (Pass)
+I (154) octal_psram: Latency      : 0x01 (Fixed)
+I (154) octal_psram: VCC          : 0x01 (3V)
+I (155) octal_psram: SRF          : 0x01 (Fast Refresh)
+I (155) octal_psram: BurstType    : 0x01 (Hybrid Wrap)
+I (155) octal_psram: BurstLen     : 0x01 (32 Byte)
+I (155) octal_psram: Readlatency  : 0x02 (10 cycles@Fixed)
+I (155) octal_psram: DriveStrength: 0x00 (1/1)
+I (156) MSPI Timing: PSRAM timing tuning index: 5
+I (157) esp_psram: Found 8MB PSRAM device
+I (157) esp_psram: Speed: 80MHz
+I (157) cpu_start: Multicore app
+I (442) esp_psram: SPI SRAM memory test OK
+I (451) cpu_start: Pro cpu start user code
+I (451) cpu_start: cpu freq: 240000000 Hz
+I (451) app_init: Application information:
+I (451) app_init: Project name:     person_detection
+I (451) app_init: App version:      9fd78ca5-dirty
+I (451) app_init: Compile time:     Nov 29 2026 23:45:10
+I (452) app_init: ELF file SHA256:  d27e4937f...
+I (452) app_init: ESP-IDF:          51fca9ad
+I (452) efuse_init: Min chip rev:     v0.0
+I (452) efuse_init: Max chip rev:     v0.99 
+I (452) efuse_init: Chip rev:         v0.2
+I (452) heap_init: Initializing. RAM available for dynamic allocation:
+I (453) heap_init: At 3FC97A38 len 00051CD8 (327 KiB): RAM
+I (453) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM
+I (453) heap_init: At 600FE000 len 00001FE8 (7 KiB): RTCRAM
+I (453) esp_psram: Adding pool of 8192K of PSRAM memory to heap allocator
+I (454) spi_flash: detected chip: boya
+I (454) spi_flash: flash io: qio
+W (454) spi_flash: Detected size(16384k) larger than the size in the binary image header(8192k). Using the size in the binary image header.
+I (454) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+I (455) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+I (455) main_task: Started on CPU0
+I (465) main_task: Calling app_main()
+I (485) [esp_cli]: Registering command: mem-dump
+I (485) [esp_cli]: Registering command: task-dump
+I (485) [esp_cli]: Registering command: cpu-dump
+[5n
+Type 'help' to get the list of commands.
+Use UP/DOWN arrows to navigate through command history.
+Press TAB when typing command name to auto-complete.
+
+Your terminal application does not support escape sequences.
+
+Line editing and history features are disabled.
+
+On Windows, try using Putty instead.
+esp> detect_image 0
+
+Total time = 53
+FC time = 0
+DC time = 22
+conv time = 29
+Pooling time = 0
+add time = 0
+mul time = 0
+person score:95%, no person score 5%
+I (8315) [esp_cli]: Time required for the inference is 56 ms
+esp> 
+esp> detect_image 1
+
+Total time = 53
+FC time = 0
+DC time = 22
+conv time = 29
+Pooling time = 0
+add time = 0
+mul time = 0
+person score:35%, no person score 65%
+I (10035) [esp_cli]: Time required for the inference is 56 ms
+esp> 
+esp> detect_image 2
+
+Total time = 53
+FC time = 0
+DC time = 22
+conv time = 29
+Pooling time = 0
+add time = 0
+mul time = 0
+person score:95%, no person score 5%
+I (11745) [esp_cli]: Time required for the inference is 56 ms
+esp> 
+esp> detect_image 3
+
+Total time = 53
+FC time = 0
+DC time = 22
+conv time = 29
+Pooling time = 0
+add time = 0
+mul time = 0
+person score:76%, no person score 24%
+I (13455) [esp_cli]: Time required for the inference is 56 ms
+esp> 
+esp> detect_image 4
+
+Total time = 53
+FC time = 0
+DC time = 22
+conv time = 29
+Pooling time = 0
+add time = 0
+mul time = 0
+person score:93%, no person score 7%
+I (15165) [esp_cli]: Time required for the inference is 55 ms
+esp> 
+esp> detect_image 5
+
+Total time = 53
+FC time = 0
+DC time = 23
+conv time = 29
+Pooling time = 0
+add time = 0
+mul time = 0
+person score:11%, no person score 89%
+I (16865) [esp_cli]: Time required for the inference is 56 ms
+esp> 
+esp> detect_image 6
+
+Total time = 53
+FC time = 0
+DC time = 22
+conv time = 29
+Pooling time = 0
+add time = 0
+mul time = 0
+person score:88%, no person score 12%
+I (18575) [esp_cli]: Time required for the inference is 55 ms
+esp> 
+esp> detect_image 7
+
+Total time = 53
+FC time = 0
+DC time = 22
+conv time = 29
+Pooling time = 0
+add time = 0
+mul time = 0
+person score:12%, no person score 88%
+I (20285) [esp_cli]: Time required for the inference is 55 ms
+esp> 
+esp> detect_image 8
+
+Total time = 53
+FC time = 0
+DC time = 22
+conv time = 29
+Pooling time = 0
+add time = 0
+mul time = 0
+person score:95%, no person score 5%
+I (21995) [esp_cli]: Time required for the inference is 55 ms
+esp> 
+esp> detect_image 9
+
+Total time = 53
+FC time = 0
+DC time = 22
+conv time = 29
+Pooling time = 0
+add time = 0
+mul time = 0
+person score:82%, no person score 18%
+I (23705) [esp_cli]: Time required for the inference is 55 ms
+esp> 
+esp> 

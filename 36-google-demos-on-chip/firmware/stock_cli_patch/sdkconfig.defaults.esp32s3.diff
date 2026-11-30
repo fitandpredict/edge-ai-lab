@@ -1,0 +1,9 @@
+--- firmware/stock_person_detection/sdkconfig.defaults.esp32s3	2026-11-29 23:15:49
++++ firmware/stock_cli/sdkconfig.defaults.esp32s3	2026-11-29 23:44:42
+@@ -23,3 +23,6 @@
+ CONFIG_LV_MEMCPY_MEMSET_STD=y
+ CONFIG_LV_USE_PERF_MONITOR=y
+ CONFIG_LV_SPRINTF_CUSTOM=y
++
++# Episode 36: CLI on Chip's USB port (the only port it has)
++CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG=y
