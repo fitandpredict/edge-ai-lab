@@ -1,0 +1,10 @@
+[
+ {
+  "name": "net_0_q3_nobias",
+  "shove_Ns": 0.5,
+  "lean_rad": 0.3,
+  "sway_deg": 0.31754729155184575,
+  "wander_cm": 0.5792555539076167,
+  "params": 5
+ }
+]
