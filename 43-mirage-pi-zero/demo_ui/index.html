@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mirage Pi Scanner</title>
+<style>
+  @font-face { font-family: "Pixel"; src: url("fonts/PressStart2P-Regular.ttf"); }
+  :root { --bg: #0D0F12; }
+  html, body { margin: 0; height: 100%; background: var(--bg); overflow: hidden; }
+  canvas { position: absolute; inset: 0; margin: auto; max-width: 100vw; max-height: 100vh; aspect-ratio: 16 / 9; }
+  #help { position: fixed; bottom: 6px; left: 8px; color: #8A93A3; font: 12px Menlo, monospace; opacity: .6; }
+  body.capture #help { display: none; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<div id="help">1 rematch · 2 showcase · 3 video · 4 misses · space pause · ← → step</div>
+<script src="data.js"></script>
+<script>
+// Mirage Pi Scanner: replays the Pi Zero 2 W's real Mirage results (ep 43).
+// render(t) is a pure function of time, so capture.mjs-style tools can film it frame by frame:
+//   index.html?mode=showcase&capture=1   then call window.seek(t) per frame; window.DURATION is the length.
+// Every number on screen comes from data.js (the Pi's own log): Pi time, peak RAM, CPU temp, objects, text.
+const C = { bg: "#0D0F12", ink: "#ECEFF4", dim: "#8A93A3", green: "#7BD88F", blue: "#58C4DD", yellow: "#F4D35E",
+  red: "#FC6255", orange: "#FF9F43", purple: "#B48EAD", card: "#161B22", edge: "#30363D" };
+const PAL = [C.yellow, C.green, C.blue, C.red, C.purple, C.orange];
+const D = window.DATA, REF = D.ref;
+const cv = document.getElementById("c"), g = cv.getContext("2d");
+const params = new URLSearchParams(location.search);
+let mode = params.get("mode") || (location.hash.slice(1) || "showcase");
+const capture = params.has("capture");
+if (capture) document.body.classList.add("capture");
+
+// ---------- helpers ----------
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const ease = (x) => 1 - Math.pow(1 - clamp(x), 3);
+const easeIO = (x) => { x = clamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const lerp = (a, b, k) => a + (b - a) * k;
+const prog = (t, a, d) => clamp((t - a) / d);
+const imgs = {};
+function img(src) { if (!imgs[src]) { const i = new Image(); i.src = src; imgs[src] = i; } return imgs[src]; }
+function rr(x, y, w, h, r) { g.beginPath(); g.roundRect(x, y, w, h, r); }
+function card(x, y, w, h, label) {
+  rr(x, y, w, h, 14); g.fillStyle = C.card; g.fill(); g.strokeStyle = C.edge; g.lineWidth = 2; g.stroke();
+  if (label) { g.font = "14px Pixel"; g.fillStyle = C.dim; g.textBaseline = "top"; g.fillText(label, x + 20, y + 18); }
+}
+function num(txt, x, y, size, col, align = "left", base = "alphabetic") {
+  g.font = `bold ${size}px Menlo, monospace`; g.fillStyle = col; g.textAlign = align; g.textBaseline = base; g.fillText(txt, x, y);
+  g.textAlign = "left"; g.textBaseline = "alphabetic";
+}
+function pixel(txt, x, y, size, col, align = "left", base = "alphabetic") {
+  g.font = `${size}px Pixel`; g.fillStyle = col; g.textAlign = align; g.textBaseline = base; g.fillText(txt, x, y);
+  g.textAlign = "left"; g.textBaseline = "alphabetic";
+}
+function pill(txt, x, y, col, size = 15, alpha = 1) {
+  g.save(); g.globalAlpha = alpha; g.font = `${size}px Pixel`;
+  const w = g.measureText(txt).width + 16, h = size + 14;
+  rr(x, y - h, w, h, 6); g.fillStyle = col; g.fill();
+  g.fillStyle = "#111"; g.textBaseline = "middle"; g.fillText(txt, x + 8, y - h / 2 + 1); g.restore();
+  return w;
+}
+const fmtS = (s) => (s < 10 ? s.toFixed(1) : s.toFixed(0)) + " s";
+
+// ---------- timeline ----------
+// one segment per result: in (image arrives) -> scan (the Pi thinking; real ms / speed) -> reveal -> hold
+const SPEED = { rematch: 1, showcase: 2, video: 4, misses: 3 };
+// ?holds=9.2,3.1,... sets each result's hold (s) so a capture fits the voiceover; ?ff=17 = SmolVLM's fast-forward
+const HOLDS = (params.get("holds") || "").split(",").filter((x) => x !== "").map(Number);
+const FF = +(params.get("ff") || 20);
+function buildTimeline(m) {
+  const items = { rematch: D.rematch, showcase: D.showcase, video: D.video, misses: D.misses }[m];
+  const sp = +(params.get("speed") || SPEED[m]);
+  let t = 0; const segs = [];
+  items.forEach((it, i) => {
+    const n = it.objects.length;
+    const s = { it, i, start: t, tin: m === "video" ? 0.15 : 0.6, scan: it.ms / 1000 / sp,
+      reveal: m === "video" ? 0.7 : clamp(0.32 * n, 1.6, 3.2), hold: m === "video" ? (it.cow ? 1.4 : 0.5) : m === "misses" ? 3.4 : 2.2 };
+    if (m === "rematch") s.hold = 9;
+    if (HOLDS[i] !== undefined && !isNaN(HOLDS[i])) s.hold = HOLDS[i];
+    s.end = t + s.tin + s.scan + s.reveal + s.hold; t = s.end; segs.push(s);
+  });
+  return { segs, total: t, speed: sp, items };
+}
+let TL = buildTimeline(mode);
+window.DURATION = TL.total;
+
+// ---------- stage: image + masks + boxes + text ----------
+function fitRect(w, h, bx, by, bw, bh) {
+  const k = Math.min(bw / w, bh / h), W = w * k, H = h * k;
+  return { x: bx + (bw - W) / 2, y: by + (bh - H) / 2, w: W, h: H };
+}
+function drawResult(it, R, k, opts = {}) {
+  // k: reveal progress 0..1 (objects appear one after another)
+  const n = it.objects.length, sx = R.w / 1000, sy = R.h / 1000;
+  it.objects.forEach((o, j) => {
+    const a = ease((k * (n + 1.2) - j) / 1.2);
+    if (a <= 0) return;
+    const col = PAL[j % PAL.length];
+    const area = (o.bbox[2] - o.bbox[0]) * (o.bbox[3] - o.bbox[1]) / 1e6;
+    g.save(); g.globalAlpha = (area > 0.45 ? 0.07 : 0.34) * a; g.fillStyle = col;
+    for (const p of o.mask) {
+      if (p.length < 6) continue;
+      g.beginPath(); g.moveTo(R.x + p[0] * sx, R.y + p[1] * sy);
+      for (let q = 2; q < p.length - 1; q += 2) g.lineTo(R.x + p[q] * sx, R.y + p[q + 1] * sy);
+      g.closePath(); g.fill();
+    }
+    g.restore();
+    const [x0, y0, x1, y1] = o.bbox, bx = R.x + x0 * sx, by = R.y + y0 * sy, bw = (x1 - x0) * sx, bh = (y1 - y0) * sy;
+    // box draws itself (perimeter dash)
+    const per = 2 * (bw + bh);
+    g.save(); g.strokeStyle = col; g.lineWidth = 3; g.setLineDash([per * a, per]); g.strokeRect(bx, by, bw, bh); g.restore();
+    if (!opts.noLabels && a > 0.4 && (j < 7 || opts.allLabels))
+      pill(`${o.name} ${o.score.toFixed(2)}`, bx, Math.max(R.y + 28, by), col, 13, ease((a - 0.4) / 0.6));
+  });
+  if (opts.focus && opts.focus.a > 0) {
+    const o = it.objects[opts.focus.j], a = opts.focus.a;
+    const [x0, y0, x1, y1] = o.bbox, bx = R.x + x0 * sx, by = R.y + y0 * sy, bw = (x1 - x0) * sx, bh = (y1 - y0) * sy;
+    g.save(); g.fillStyle = `rgba(0,0,0,${0.35 * a})`; g.beginPath(); g.rect(R.x, R.y, R.w, R.h); g.rect(bx + bw, by, -bw, bh); g.fill("evenodd");
+    g.strokeStyle = "#fff"; g.globalAlpha = a; g.lineWidth = 5; g.shadowColor = "#fff"; g.shadowBlur = 18; g.strokeRect(bx, by, bw, bh); g.restore();
+    pill(`${o.name} ${o.score.toFixed(2)}`, bx, Math.max(R.y + 28, by), "#fff", 17, a);
+  }
+  const kt = clamp(k * 1.6 - 0.6);
+  it.text.forEach((t, j) => {
+    const a = ease((kt * (it.text.length + 1) - j));
+    if (a <= 0) return;
+    const [x0, y0, x1, y1] = t.bbox, bx = R.x + x0 * sx, by = R.y + y0 * sy;
+    g.save(); g.globalAlpha = a; g.strokeStyle = C.ink; g.lineWidth = 2; g.strokeRect(bx, by, (x1 - x0) * sx, (y1 - y0) * sy);
+    const shown = t.s.slice(0, Math.ceil(t.s.length * a));
+    g.font = "bold 20px Menlo, monospace"; g.lineWidth = 5; g.strokeStyle = "#000";
+    g.strokeText("“" + shown + "”", bx, by + (y1 - y0) * sy + 22); g.fillStyle = C.ink; g.fillText("“" + shown + "”", bx, by + (y1 - y0) * sy + 22);
+    g.restore();
+  });
+}
+function scanFX(R, k, t) {
+  g.save(); g.fillStyle = "rgba(13,15,18,0.45)"; g.fillRect(R.x, R.y, R.w, R.h);
+  // the Pi's 16x16 feature grid (Mirage's encoder output) lighting up cell by cell
+  const cells = Math.floor(k * 256), cw = R.w / 16, ch = R.h / 16;
+  for (let c = 0; c < cells; c++) {
+    const i = c % 16, j = Math.floor(c / 16);
+    g.fillStyle = `rgba(123,216,143,${0.05 + 0.10 * ((c * 37) % 7) / 7})`;
+    g.fillRect(R.x + i * cw + 1, R.y + j * ch + 1, cw - 2, ch - 2);
+  }
+  const y = R.y + ((t * 0.9) % 1) * R.h;
+  const grd = g.createLinearGradient(0, y - 60, 0, y); grd.addColorStop(0, "rgba(244,211,94,0)"); grd.addColorStop(1, "rgba(244,211,94,0.55)");
+  g.fillStyle = grd; g.fillRect(R.x, y - 60, R.w, 60); g.fillStyle = C.yellow; g.fillRect(R.x, y, R.w, 3);
+  g.restore();
+  const dots = ".".repeat(1 + Math.floor(t * 3) % 3);
+  pill("PI IS LOOKING" + dots, R.x + 16, R.y + 48, C.yellow, 16);
+}
+function stamp(txt, x, y, col, a, rot = -0.08) {
+  if (a <= 0) return;
+  g.save(); g.translate(x, y); g.rotate(rot); const s = lerp(1.6, 1, ease(a)); g.scale(s, s); g.globalAlpha = clamp(a * 2);
+  g.font = "34px Pixel"; const w = g.measureText(txt).width + 50;
+  rr(-w / 2, -40, w, 80, 10); g.fillStyle = "rgba(13,15,18,0.86)"; g.fill(); g.lineWidth = 6; g.strokeStyle = col; g.stroke();
+  g.fillStyle = col; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(txt, 0, 3); g.restore();
+}
+
+// ---------- right-hand instruments ----------
+let ghostS = 0;
+function panel(seg, local, piS, revealK) {
+  const it = seg.it, X = 1290, W = 590;
+  // 1. Pi time vs ep 34
+  card(X, 110, W, 280, "TIME ON THE PI");
+  const done = piS >= it.ms / 1000 - 1e-6;
+  num(fmtS(piS), X + 20, 236, 84, done ? C.green : C.ink);
+  if (TL.speed > 1) pill(`PLAYING ${TL.speed}× FAST`, X + W - 230, 160, C.dim, 11);
+  const bx = X + 20, bw = W - 40, full = REF.smolvlm_s;
+  g.font = "12px Pixel"; g.fillStyle = C.dim; g.fillText("MIRAGE 22 MB", bx, 268);
+  rr(bx, 278, bw, 18, 4); g.fillStyle = "#0b0d10"; g.fill();
+  rr(bx, 278, Math.max(4, bw * piS / full), 18, 4); g.fillStyle = C.green; g.fill();
+  g.fillStyle = C.dim; g.fillText(mode === "rematch" ? "EP 34 SMOLVLM, SAME PI, SAME PHOTO" : "EP 34 SMOLVLM: 111 S FOR ONE SENTENCE", bx, 318);
+  rr(bx, 328, bw, 18, 4); g.fillStyle = "#0b0d10"; g.fill();
+  const ghost = mode === "rematch" ? ghostS : full;
+  rr(bx, 328, Math.max(4, bw * ghost / full), 18, 4); g.fillStyle = "rgba(88,196,221,0.75)"; g.fill();
+  if (mode === "rematch") num(ghost >= full ? `done: "a pair of glasses on the surface."` : `${ghost > seg.it.ms / 1000 + 0.05 ? `fast-forward ×${FF} · ` : ""}still looking… ${ghost.toFixed(0)} / 111 s`, bx, 372, 16, C.blue);
+  // 2. RAM + temperature (the Pi's own log)
+  card(X, 405, W, 150, "RAM          CPU TEMP");
+  const ram = it.peak_mb, ramK = ram / REF.ram_mb;
+  num(`${Math.round(ram)} MB`, X + 20, 497, 34, C.ink);
+  g.font = "bold 15px Menlo, monospace"; g.fillStyle = C.dim; g.fillText(`of ${REF.ram_mb} MB on the Pi`, X + 20, 521);
+  rr(X + 20, 529, 250, 12, 3); g.fillStyle = "#0b0d10"; g.fill(); rr(X + 20, 529, 250 * ramK, 12, 3); g.fillStyle = C.green; g.fill();
+  const prev = seg.i > 0 ? TL.segs[seg.i - 1].it.temp_c : it.temp_c - 1.5;
+  const temp = lerp(prev, it.temp_c, clamp((local - seg.tin) / Math.max(seg.scan, 0.01)));
+  const tk = clamp((temp - 35) / (REF.throttle_c - 35)), tcol = temp < 60 ? C.green : temp < 72 ? C.orange : C.red;
+  const cx = X + 450, cy = 517;
+  g.lineWidth = 14; g.lineCap = "round";
+  g.beginPath(); g.arc(cx, cy, 62, Math.PI, 2 * Math.PI); g.strokeStyle = "#0b0d10"; g.stroke();
+  g.beginPath(); g.arc(cx, cy, 62, Math.PI, Math.PI + Math.PI * tk); g.strokeStyle = tcol; g.stroke(); g.lineCap = "butt";
+  num(`${temp.toFixed(0)}°C`, cx, cy - 4, 30, tcol, "center");
+  g.font = "bold 14px Menlo, monospace"; g.fillStyle = C.dim; g.textAlign = "center"; g.fillText(`slows down at ${REF.throttle_c}°C`, cx, cy + 24); g.textAlign = "left";
+  // 3. what it found
+  card(X, 575, W, 280, "WHAT IT FOUND");
+  const n = it.objects.length; let row = 0;
+  it.objects.slice(0, 8).forEach((o, j) => {
+    const a = ease((revealK * (n + 1.2) - j) / 1.2); if (a <= 0) return;
+    const y = 622 + row * 28; row++;
+    g.save(); g.globalAlpha = a; g.fillStyle = PAL[j % PAL.length]; g.fillRect(X + 20, y, 14, 14);
+    g.font = "15px Pixel"; g.fillStyle = C.ink; g.fillText(o.name.slice(0, 20).toUpperCase(), X + 44, y + 14);
+    rr(X + 400, y, 170 * o.score * a, 14, 3); g.fillStyle = PAL[j % PAL.length]; g.fill();
+    g.font = "bold 15px Menlo, monospace"; g.fillStyle = C.dim; g.fillText(o.score.toFixed(2), X + 400 + 170 * o.score * a + 8, y + 13);
+    g.restore();
+  });
+  if (n > 8 && revealK > 0.9) { g.font = "bold 15px Menlo, monospace"; g.fillStyle = C.dim; g.fillText(`+ ${n - 8} more`, X + 44, 848); }
+  // 4. its own words (the reasoning trace), typed out
+  card(X, 870, W, 170, "ITS OWN WORDS (JSON)");
+  const parts = it.reasoning.replace(/^lang: \w+ \| /, "").split(" | ");
+  const txt = parts.slice(0, 2).join(" · ");
+  const shown = txt.slice(0, Math.floor(txt.length * clamp(revealK * 1.4)));
+  g.font = "17px Menlo, monospace"; g.fillStyle = C.green; wrap(shown + (revealK < 1 && Math.floor(local * 4) % 2 ? "▌" : ""), X + 20, 922, W - 40, 24, 5);
+}
+function wrap(txt, x, y, w, lh, maxLines) {
+  const words = txt.split(" "); let line = "", n = 0;
+  for (const wd of words) {
+    const test = line ? line + " " + wd : wd;
+    if (g.measureText(test).width > w && line) { g.fillText(line, x, y); y += lh; line = wd; if (++n >= maxLines) return; }
+    else line = test;
+  }
+  g.fillText(line, x, y);
+}
+
+// ---------- header ----------
+function header(t, sub) {
+  pixel("MIRAGE", 40, 72, 40, C.green);
+  pixel("22 MB OF AI ON A $15 PI ZERO 2 W", 300, 64, 20, C.ink);
+  pixel(sub, 300, 92, 12, C.dim);
+  const on = 0.6 + 0.4 * Math.sin(t * 4);
+  g.save(); g.globalAlpha = on; g.beginPath(); g.arc(1700, 58, 9, 0, 7); g.fillStyle = C.green; g.fill(); g.restore();
+  pixel("OFFLINE", 1720, 66, 18, C.green);
+}
+
+// ---------- modes ----------
+const STAGE = { x: 40, y: 110, w: 1220, h: 930 };
+function segAt(t) { let s = TL.segs.find((s) => t < s.end); return s || TL.segs[TL.segs.length - 1]; }
+function phases(seg, t) {
+  const local = t - seg.start, sIn = seg.tin, sScan = sIn + seg.scan;
+  const piS = clamp((local - sIn) / Math.max(seg.scan, 1e-3)) * seg.it.ms / 1000;
+  const revealK = clamp((local - sScan) / seg.reveal);
+  return { local, sIn, sScan, piS, revealK, inK: ease(local / sIn), scanK: clamp((local - sIn) / Math.max(seg.scan, 1e-3)) };
+}
+// while a result holds, spotlight each found object in turn (biggest first) so the frame never sits still
+function tour(seg, P) {
+  const h = P.local - P.sScan - seg.reveal - 0.3, objs = seg.it.objects;
+  if (h <= 0 || !objs.length) return null;
+  const order = objs.map((o, j) => [j, (o.bbox[2] - o.bbox[0]) * (o.bbox[3] - o.bbox[1])])
+    .filter((x) => x[1] < 0.6e6).sort((a, b) => b[1] - a[1]).slice(0, 8).map((x) => x[0]);
+  if (!order.length) return null;
+  const step = 1.1, k = Math.floor(h / step), f = (h - k * step) / step;
+  return { j: order[k % order.length], a: Math.sin(Math.PI * clamp(f * 1.15)) * clamp(h / 0.4) };
+}
+function drawPhoto(seg, t, P, title) {
+  card(STAGE.x, STAGE.y, STAGE.w, STAGE.h);
+  const it = seg.it, im = img(it.src);
+  const R = fitRect(it.w, it.h, STAGE.x + 14, STAGE.y + 14, STAGE.w - 28, STAGE.h - 28);
+  g.save(); g.globalAlpha = P.inK; rr(R.x, R.y, R.w, R.h, 8); g.clip();
+  if (im.complete) g.drawImage(im, R.x, R.y, R.w, R.h);
+  if (P.scanK < 1 && P.local > P.sIn) scanFX(R, P.scanK, t);
+  if (P.revealK > 0) drawResult(it, R, P.revealK, { focus: tour(seg, P) });
+  g.restore();
+  if (title) pill(title, R.x + 12, R.y + R.h - 14, C.ink, 14, P.inK);
+  return R;
+}
+function render(t) {
+  g.clearRect(0, 0, 1920, 1080); g.fillStyle = C.bg; g.fillRect(0, 0, 1920, 1080);
+  const seg = segAt(t), P = phases(seg, t), it = seg.it;
+  if (mode === "rematch") {
+    header(t, "REMATCH: THE SAME PHOTO, THE SAME PI, AS EPISODE 34");
+    // SmolVLM's clock runs in real time with Mirage's, then fast-forwards x20 once Mirage is done
+    const mirS = it.ms / 1000, after = Math.max(0, P.local - seg.tin - seg.scan - 1.5);
+    ghostS = Math.min(REF.smolvlm_s, Math.max(0, P.local - seg.tin) < seg.scan ? P.piS : mirS + after * FF);
+    const R = drawPhoto(seg, t, P, "EP 34'S GLASSES PHOTO");
+    panel(seg, P.local, P.piS, P.revealK);
+    const a = clamp((P.local - P.sScan - seg.reveal) / 0.5);
+    stamp(`${(REF.smolvlm_s / (it.ms / 1000)).toFixed(0)}× FASTER`, R.x + R.w / 2, R.y + R.h * 0.18, C.green, a);
+  } else if (mode === "showcase") {
+    header(t, `THE USUAL DEMO PHOTOS · ${seg.i + 1} OF ${TL.segs.length}`);
+    const R = drawPhoto(seg, t, P, it.title);
+    panel(seg, P.local, P.piS, P.revealK);
+    const a = clamp((P.local - P.sScan - seg.reveal + 0.2) / 0.5);
+    stamp(it.stamp, R.x + R.w / 2, R.y + R.h - 110, { good: C.green, bad: C.red, meh: C.orange }[it.mood], a, it.mood === "bad" ? 0.06 : -0.06);
+  } else if (mode === "video") {
+    header(t, "A VIDEO, ONE FRAME AT A TIME (THE CLIP IS 2 FRAMES A SECOND)");
+    card(STAGE.x, STAGE.y, STAGE.w, STAGE.h);
+    // left: the real clip at real time; centre: the Pi's latest analysed frame
+    const fr = D.video, realI = Math.floor(t * D.video_src_fps) % fr.length, rf = fr[realI];
+    const L = fitRect(rf.w, rf.h, STAGE.x + 30, STAGE.y + 70, 340, STAGE.h - 110);
+    g.drawImage(img(rf.src), L.x, L.y, L.w, L.h);
+    pixel("REAL TIME", L.x, STAGE.y + 50, 14, C.blue);
+    const R = fitRect(it.w, it.h, STAGE.x + 420, STAGE.y + 20, STAGE.w - 450, STAGE.h - 40);
+    g.save(); rr(R.x, R.y, R.w, R.h, 8); g.clip(); g.drawImage(img(it.src), R.x, R.y, R.w, R.h);
+    if (P.revealK > 0) drawResult(it, R, P.revealK, { allLabels: false });
+    else if (seg.i > 0) { /* still showing the last answer while the Pi works */ }
+    if (P.scanK < 1) scanFX(R, P.scanK, t);
+    g.restore();
+    num(`Pi frame ${seg.i + 1} / ${fr.length}`, R.x, R.y + R.h + 8, 18, C.green, "left", "top");
+    const fps = 1000 / it.ms;
+    num(`${fps.toFixed(2)} frames/s`, R.x + R.w, R.y + R.h + 8, 18, C.dim, "right", "top");
+    panel(seg, P.local, P.piS, P.revealK);
+    if (it.cow) {
+      const cow = it.objects.find((o) => o.name === "cow"); const a = clamp((P.revealK - 0.5) * 3);
+      if (cow && a > 0) {
+        const cx = R.x + (cow.bbox[0] + cow.bbox[2]) / 2000 * R.w, cy = R.y + cow.bbox[1] / 1000 * R.h;
+        stamp("COW?!", cx, Math.min(R.y + R.h - 60, R.y + cow.bbox[3] / 1000 * R.h + 70), C.red, a, -0.12);
+      }
+    }
+  } else if (mode === "misses") {
+    header(t, "WHAT IT THINKS VS WHAT IT IS (EPISODE 34'S PHOTOS)");
+    const R = drawPhoto(seg, t, P);
+    panel(seg, P.local, P.piS, P.revealK);
+    const flipAt = seg.tin + seg.scan + seg.reveal + 0.5, f = clamp((P.local - flipAt) / 0.5);
+    const a = clamp((P.local - seg.tin - seg.scan - seg.reveal * 0.6) / 0.4);
+    if (a > 0) {
+      const cx = R.x + R.w / 2, cy = R.y + R.h - 120, sx = Math.abs(Math.cos(f * Math.PI));
+      g.save(); g.translate(cx, cy); g.scale(Math.max(sx, 0.02), 1); g.globalAlpha = a;
+      const front = f < 0.5, txt = front ? `MIRAGE: ${it.guess}` : `ACTUALLY: ${it.truth}`, col = front ? C.yellow : C.red;
+      g.font = "30px Pixel"; const w = g.measureText(txt).width + 60;
+      rr(-w / 2, -45, w, 90, 12); g.fillStyle = "rgba(13,15,18,0.9)"; g.fill(); g.lineWidth = 6; g.strokeStyle = col; g.stroke();
+      g.fillStyle = col; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(txt, 0, 3); g.restore();
+    }
+  }
+  // progress line
+  g.fillStyle = C.edge; g.fillRect(40, 1056, 1840, 4); g.fillStyle = C.green; g.fillRect(40, 1056, 1840 * clamp(t / TL.total), 4);
+}
+
+// ---------- clock ----------
+let T = 0, last = null, paused = false;
+window.seek = (t) => { T = t; render(T); };
+window.setMode = (m) => { mode = m; TL = buildTimeline(m); window.DURATION = TL.total; T = 0; };
+window.ready = () => Object.values(imgs).every((i) => i.complete) && document.fonts.status === "loaded";
+// preload every image
+for (const k of ["rematch", "showcase", "video", "misses"]) D[k].forEach((it) => img(it.src));
+function loop(now) {
+  if (last !== null && !paused) T += (now - last) / 1000;
+  last = now; if (T > TL.total + 1) T = 0;
+  render(T); requestAnimationFrame(loop);
+}
+if (!capture) {
+  document.fonts.load("20px Pixel").then(() => requestAnimationFrame(loop));
+  addEventListener("keydown", (e) => {
+    const m = { "1": "rematch", "2": "showcase", "3": "video", "4": "misses" }[e.key];
+    if (m) setMode(m);
+    if (e.key === " ") paused = !paused;
+    if (e.key === "ArrowRight") { const s = segAt(T); T = s.end + 0.001; }
+    if (e.key === "ArrowLeft") { const s = segAt(T); T = Math.max(0, s.start - 0.001); T = segAt(T).start; }
+  });
+} else document.fonts.load("20px Pixel");
+</script>
+</body>
+</html>
