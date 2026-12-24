@@ -20,6 +20,7 @@ caveats. If you run something, post your numbers under the video. That's the fun
 | 36 | Google's Official Tiny AI vs Mine, on a $5 ESP32 | [`36-google-demos-on-chip`](36-google-demos-on-chip) | Google's TFLite Micro person detector vs espdet_pico on an ESP32-S3: timed firmware, 60-frame test, ESP-NN on/off |
 | 39 | How Few Neurons Does It Take to Balance a Robot? | [`39-balance-bot`](39-balance-bot) | MuJoCo balancing robot, MPPI teacher, DAgger-trained tiny nets, quantization exam |
 | 43 | I Gave a $15 Computer 22 MB Eyes. It Thinks This Dog Is a Cow | [`43-mirage-pi-zero`](43-mirage-pi-zero) | Cactus Mirage (22 MB vision model) on a Pi Zero 2 W: runner, logs, scores, demo page |
+| 53 | This $5 Chip Plays Chess. It Never Thinks Ahead. | [`53-tinypawn-chess`](53-tinypawn-chess) | TinyPawn against a look-ahead rival on the same ESP32-S3 |
 
 ## Layout
 

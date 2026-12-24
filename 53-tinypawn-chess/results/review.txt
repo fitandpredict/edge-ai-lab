@@ -1,0 +1,67 @@
+1 W e4 best e4 +39 -> +34 
+1 B c5 best e5 -33 -> -24 
+2 W Nf3 best Nf3 +33 -> +36 
+2 B Nc6 best Nc6 -32 -> -35 
+3 W Bc4 best Bb5 +38 -> +8 
+3 B e6 best e6 -7 -> -5 
+4 W O-O best O-O +8 -> 0 
+4 B Nf6 best d5 -5 -> -17 
+5 W d3 best Re1 +18 -> +2 
+5 B d5 best d5 +2 -> +2 
+6 W Nc3 best Bb5 +1 -> -606 <<<
+6 B dxc4 best dxc4 +622 -> +625 
+7 W dxc4 best Bf4 -623 -> -616 
+7 B Qxd1 best Qxd1 +603 -> +596 
+8 W Rxd1 best Rxd1 -589 -> -576 
+8 B Be7 best a6 +576 -> +570 
+9 W Bf4 best Bf4 -567 -> -564 
+9 B O-O best a6 +570 -> +544 
+10 W Nb5 best Bd6 -554 -> -567 
+10 B Nxe4 best b6 +582 -> +531 
+11 W Nc7 best Nc7 -521 -> -526 
+11 B Rb8 best Rb8 +534 -> +536 
+12 W Nxe6 best Nb5 -533 -> -800 <<<
+12 B Bxe6 best Bxe6 +819 -> +807 
+13 W Bxb8 best Bxb8 -807 -> -800 
+13 B Rxb8 best Rxb8 +810 -> +803 
+14 W b3 best Re1 -796 -> -827 
+14 B Bf6 best Bf6 +838 -> +839 
+15 W Rac1 best h3 -845 -> -864 
+15 B Nc3 best Nc3 +870 -> +869 
+16 W Rd3 best Rd2 -876 -> -1003 <<<
+16 B Ne2+ best Ne2+ +985 -> +996 
+17 W Kf1 best Kf1 -991 -> -994 
+17 B Nxc1 best Nxc1 +987 -> +982 
+18 W Rd1 best Ne1 -980 -> -1006 
+18 B Nxa2 best Nxa2 +1013 -> +1007 
+19 W Ra1 best Rd5 -1006 -> -1240 <<<
+19 B Bxa1 best Bxa1 +1253 -> +1244 
+20 W Ng5 best h3 -1241 -> -1289 
+20 B Bf5 best Bf5 +1298 -> +1308 
+21 W g4 best c3 -1308 -> -1330 
+21 B Bxc2 best Bxc2 +1329 -> +1335 
+22 W Ne4 best h4 -1344 -> -1437 
+22 B Bxe4 best Bxe4 +1446 -> +1458 
+23 W f3 best f3 -1501 -> -1521 
+23 B Bxf3 best Bd3+ +1538 -> +1459 
+24 W Kf2 best Kf2 -1477 -> -1499 
+24 B Bxg4 best Bxg4 +1498 -> +1571 
+25 W Kg3 best Kg3 -1571 -> -1576 
+25 B Bd1 best Bf5 +1578 -> +1577 
+26 W Kf4 best Kf2 -1582 -> -1600 
+26 B Be5+ best Bxb3 +1614 -> +1758 
+27 W Ke4 best Ke3 -1792 -> -2020 <<<
+27 B Nc3+ best Bxb3 +2856 -> +2515 <<<
+28 W Kd3 best Kd3 -2237 -> -2884 <<<
+28 B Rd8+ best Bxb3 +2326 -> +2785 
+29 W Ke3 best Ke3 -1917 -> -2395 <<<
+29 B Be2 best Bxb3 #+8 -> #+10 
+30 W Kf2 best Kf2 #-9 -> #-6 
+30 B Rd3 best Bg4 #+6 -> #+6 
+31 W Kg2 best h3 #-6 -> #-5 
+31 B Bf3+ best Bg4 #+5 -> #+3 
+32 W Kg1 best Kh3 #-3 -> #-2 
+32 B Bd4+ best Ne4 #+2 -> #+1 
+33 W Kf1 best Kf1 #-1 -> #-1 
+33 B Rd1# best Rd1# #+1 -> #+1 
+chip matched Stockfish top move 19 of 33
