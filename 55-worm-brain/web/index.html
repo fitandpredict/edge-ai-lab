@@ -1,0 +1,49 @@
+<!doctype html><meta charset="utf-8"><title>Poke the worm</title>
+<style>
+html,body{margin:0;height:100%;background:#0b0d12;color:#e9edf5;font:600 22px/1.2 "Avenir Next",system-ui,sans-serif;overflow:hidden}
+#s{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0}
+canvas{position:absolute;inset:0;cursor:crosshair}
+select{position:absolute;left:64px;width:400px;font:700 30px "Avenir Next",system-ui,sans-serif;color:#fff;background:#0b0d12;border:0;border-bottom:3px solid #39404f;padding:6px 0;appearance:none;cursor:pointer}
+option{font-size:16px}
+</style><div id="s"><canvas id="c" width="1920" height="1080"></canvas><select id="a" style="top:44px"></select><select id="b" style="top:584px"></select></div>
+<script>
+const BR=[["Map only","0 0.9 0 0"],["Published signs","1 0.9 0 0"],["Our stop guess","2 0.9 0 0"],["Everything scrambled","2 0.9 2 0"],["Scrambled, 14 links kept","2 0.9 2 1"]];
+const Q=new URLSearchParams(location.search),replay=Q.get("replay"),$=i=>document.getElementById(i),x=$("c").getContext("2d"),OR="#ff8a3d",TE="#2fd3c0",YE="#ffd84d";
+const fit=()=>{const k=Math.min(innerWidth/1920,innerHeight/1080);$("s").style.transform=`scale(${k}) translate(-50%,-50%)`};onresize=fit;fit();
+const home=e=>W.forEach(w=>{w.x=1040;w.v=0;w.last=e});
+const send=c=>{const m=c.match(/^P ([12])/);if(m)home(+m[1]);return replay?0:fetch("/cmd",{method:"POST",headers:{"X-Worm":"1"},body:c})};
+let C,P=[],poke=0,note="Waiting for the chip",hover=null,frames=0;
+// Body: our own drawing rule. The chip's back-minus-forward score sets speed and direction; nothing else moves it.
+const W=[0,1].map(i=>({x:1040,y:290+540*i,ph:i*1.7,v:0,score:0,cell:new Int8Array(448),press:0,sel:i?3:2}));
+const N=40,L=560;
+function pts(w){const o=[];for(let i=0;i<=N;i++){const u=i/N,amp=26*(0.5+0.5*u);o.push([w.x-L/2+u*L,w.y+amp*Math.sin(u*9.5-w.ph)])}return o} // head on the left
+function step(){for(const w of W){const t=-Math.tanh(w.score*.9)*7;w.v+=(t-w.v)*.12;w.x=Math.max(790,Math.min(1290,w.x-w.v));w.ph-=w.v*.045+.012;w.press+=((poke?1:0)-w.press)*.3}}
+function layout(){const g=(l,x0,y0,dx,cols)=>l.forEach((c,k)=>P[c]={x:x0+(k%cols)*dx,y:y0+Math.floor(k/cols)*dx,r:11});
+ g(C.front,1511,146,44,3);g(C.tail,1700,146,44,2);g(C.back,1511,228,44,6);g(C.fwd,1511,310,44,4);
+ let k=0;for(let i=0;i<448;i++)if(!P[i]){P[i]={x:1504+(k%35)*10.4,y:364+Math.floor(k/35)*10.4,r:3.2};k++}}
+const T=(s,X,Y,z,c,a="left")=>{x.font=`700 ${z}px "Avenir Next",system-ui,sans-serif`;x.fillStyle=c;x.textAlign=a;x.fillText(s,X,Y)};
+function draw(){x.fillStyle="#0b0d12";x.fillRect(0,0,1920,1080);x.fillStyle="#1b202b";x.fillRect(64,540,1792,2);
+ W.forEach((w,i)=>{const o=540*i,p=pts(w),m=Math.abs(w.score)>.1?(w.score>0?1:-1):0;
+  T(m>0?"BACKS AWAY":m<0?"GOES FORWARD":"still",64,o+150,44,m>0?OR:m<0?TE:"#5b6475");
+  // score bar
+  x.fillStyle="#1b202b";x.fillRect(64,o+430,400,14);const h=Math.tanh(w.score*.5)*200;x.fillStyle=h>0?OR:TE;x.fillRect(264+Math.min(0,-h),o+430,Math.abs(h),14);T("back",64,o+480,24,OR);T("forward",464,o+480,24,TE,"right");
+  // worm
+  x.lineCap="round";x.lineJoin="round";for(let j=0;j<N;j++){const u=j/N,r=u<.1?26+u*110:37*Math.pow(1-Math.max(0,u-.45)/.62,.7);x.strokeStyle=`hsl(28 ${70-u*18}% ${76-u*14}%)`;x.lineWidth=Math.max(6,r);x.beginPath();x.moveTo(...p[j]);x.lineTo(...p[j+1]);x.stroke()}
+  x.fillStyle="#1a1208";x.beginPath();x.arc(p[1][0]-2,p[1][1]-5,4,0,7);x.fill();
+  // finger
+  const at=poke||(hover&&hover.lane===i?hover.end:0);if(at||w.press>.03){const e=poke||w.last||at;w.last=e;const q=p[e===1?6:N-7],d=74*(1-w.press);x.save();x.translate(q[0],q[1]-24-d);x.fillStyle="#f2c9a5";x.beginPath();x.roundRect(-17,-130,34,132,17);x.fill();x.fillStyle="#fff2e6";x.beginPath();x.roundRect(-10,-26,20,20,8);x.fill();x.restore();if(poke){x.strokeStyle=YE;x.lineWidth=4;x.globalAlpha=.8;x.beginPath();x.arc(q[0],q[1],40+10*Math.sin(frames*.5),0,7);x.stroke();x.globalAlpha=1}}
+  // brain: every dot is one cell, brightness is the level the chip sent
+  T("front touch",1500,o+118,20,YE);T("tail touch",1689,o+118,20,YE);T("back up",1500,o+200,20,OR);T("go forward",1500,o+282,20,TE);
+  for(let c=0;c<448;c++){const q=P[c],v=Math.max(0,w.cell[c]/127),big=q.r>5,a=Math.min(1,Math.sqrt(v)*(big?2.6:2)),col=C.back.includes(c)?OR:C.fwd.includes(c)?TE:C.front.includes(c)||C.tail.includes(c)?YE:"#9fb4ff";
+   x.fillStyle="#1d2330";x.beginPath();x.arc(q.x,o+q.y,q.r,0,7);x.fill();if(a>.02){x.globalAlpha=a;x.fillStyle=col;x.beginPath();x.arc(q.x,o+q.y,q.r*(big?1.15:1.25),0,7);x.fill();x.globalAlpha=1}}
+ });if(note)T(note,960,1050,24,"#8b95a8","center")}
+function line(l){if(l[0]==="F"){const f=l.split(" ");if(f.length!==7||f[6].length!==896||f[5].length!==896)return false;poke=+f[2];W.forEach((w,i)=>{w.score=+f[3+i];const h=f[5+i];for(let c=0;c<448;c++)w.cell[c]=parseInt(h.substr(2*c,2),16)<<24>>24});frames++;note="";step();draw();return true}
+ const h=l.match(/^> P ([12])/);if(h&&replay)home(+h[1]);
+ const m=l.match(/^LOADED(2?) (\d) ([\d.]+) (\d+) (\d)/);if(m){const w=m[1]?1:0,k=BR.findIndex(b=>{const q=b[1].split(" ");return q[0]===m[2]&&+q[1]===+m[3]&&q[2]===m[4]&&q[3]===m[5]});if(k>=0){W[w].sel=k;$(w?"b":"a").value=k}W[w].x=1040;W[w].v=0}return false}
+const where=e=>{const r=$("c").getBoundingClientRect(),X=(e.clientX-r.left)*1920/r.width,Y=(e.clientY-r.top)*1080/r.height,i=Y<540?0:1,w=W[i];return X>w.x-L/2-60&&X<w.x+L/2+60&&Math.abs(Y-w.y)<150?{lane:i,end:X<w.x?1:2}:null};
+let t0=0;$("c").onpointermove=e=>{hover=where(e)};$("c").onpointerdown=e=>{const h=where(e);if(!h)return;t0=Date.now();send("P "+h.end)};onpointerup=()=>{if(!t0)return;const d=Math.max(0,3000-(Date.now()-t0));t0=0;clearTimeout(window.rel);window.rel=setTimeout(()=>send("P 0"),d)};
+window.worm={W,line,send,get frames(){return frames},get poke(){return poke}};
+(async()=>{C=await(await fetch("/cells")).json();layout();["a","b"].forEach((id,i)=>{BR.forEach((b,k)=>$(id).add(new Option(b[0],k)));$(id).value=W[i].sel;$(id).onchange=e=>send((i?"D ":"L ")+BR[e.target.value][1])});draw();
+ if(replay){const R=(await(await fetch("/log/"+replay)).text()).split("\n");let k=0;note="";window.step1=()=>{while(k<R.length)if(line(R[k++]))return true;return false};window.ready=true;setInterval(()=>{if(!step1())k=0},1000/30);return}
+ const s=new EventSource("/stream");s.onmessage=e=>{if(e.data==="IDLE"){note="No signal from the chip";draw();return}line(e.data)};s.onopen=async()=>{await send("L "+BR[W[0].sel][1]);await send("D "+BR[W[1].sel][1]);await send("P 0");await send("R 1");window.ready=true}})();
+</script>

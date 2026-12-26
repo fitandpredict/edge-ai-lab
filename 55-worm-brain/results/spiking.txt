@@ -1,0 +1,72 @@
+r_busbice_m0_t15.txt n= 1000 alive real [0.264, 0.26, 0.274, 0.271] shuf [0.281, 0.279, 0.291, 0.285]
+   touch motor (PRIMARY)  real +0.002  shuffled mean -0.000 sd 0.003  shuffles >= real: 322/1000
+   touch command          real +0.002  shuffled mean +0.000 sd 0.005  shuffles >= real: 417/1000
+   nose-food motor        real +0.000  shuffled mean +0.000 sd 0.008  shuffles >= real: 498/1000
+   nose-food command      real +0.014  shuffled mean +0.001 sd 0.008  shuffles >= real: 54/1000
+   both reflexes right way round (motor): real False front +0.104 tail +0.102  shuffled 0 / 1000
+r_busbice_m0_t30.txt n= 1000 alive real [0.092, 0.086, 0.111, 0.109] shuf [0.026, 0.002, 0.079, 0.06]
+   touch motor (PRIMARY)  real +0.002  shuffled mean +0.000 sd 0.007  shuffles >= real: 375/1000
+   touch command          real -0.016  shuffled mean +0.006 sd 0.026  shuffles >= real: 813/1000
+   nose-food motor        real +0.005  shuffled mean +0.001 sd 0.010  shuffles >= real: 334/1000
+   nose-food command      real +0.048  shuffled mean +0.005 sd 0.027  shuffles >= real: 57/1000
+   both reflexes right way round (motor): real False front +0.121 tail +0.119  shuffled 0 / 1000
+r_busbice_m0_t60.txt n= 1000 alive real [0.005, 0.002, 0.026, 0.007] shuf [0.002, 0.001, 0.012, 0.005]
+   touch motor (PRIMARY)  real +0.006  shuffled mean +0.000 sd 0.002  shuffles >= real: 8/1000
+   touch command          real -0.048  shuffled mean +0.001 sd 0.010  shuffles >= real: 1000/1000
+   nose-food motor        real +0.048  shuffled mean +0.000 sd 0.006  shuffles >= real: 0/1000
+   nose-food command      real +0.050  shuffled mean +0.002 sd 0.027  shuffles >= real: 38/1000
+   both reflexes right way round (motor): real False front +0.006 tail +0.001  shuffled 0 / 1000
+r_busbice_m1_t15.txt n= 1000 alive real [0.264, 0.26, 0.274, 0.271] shuf [0.336, 0.334, 0.345, 0.34]
+   touch motor (PRIMARY)  real +0.002  shuffled mean +0.000 sd 0.003  shuffles >= real: 292/1000
+   touch command          real +0.002  shuffled mean +0.002 sd 0.007  shuffles >= real: 533/1000
+   nose-food motor        real +0.000  shuffled mean +0.000 sd 0.003  shuffles >= real: 476/1000
+   nose-food command      real +0.014  shuffled mean +0.005 sd 0.009  shuffles >= real: 148/1000
+   both reflexes right way round (motor): real False front +0.104 tail +0.102  shuffled 0 / 1000
+r_busbice_m1_t30.txt n= 1000 alive real [0.092, 0.086, 0.111, 0.109] shuf [0.062, 0.004, 0.107, 0.087]
+   touch motor (PRIMARY)  real +0.002  shuffled mean +0.007 sd 0.013  shuffles >= real: 661/1000
+   touch command          real -0.016  shuffled mean +0.016 sd 0.027  shuffles >= real: 874/1000
+   nose-food motor        real +0.005  shuffled mean +0.001 sd 0.003  shuffles >= real: 79/1000
+   nose-food command      real +0.048  shuffled mean +0.002 sd 0.026  shuffles >= real: 47/1000
+   both reflexes right way round (motor): real False front +0.121 tail +0.119  shuffled 0 / 1000
+r_busbice_m1_t60.txt n= 1000 alive real [0.005, 0.002, 0.026, 0.007] shuf [0.002, 0.001, 0.017, 0.008]
+   touch motor (PRIMARY)  real +0.006  shuffled mean +0.000 sd 0.001  shuffles >= real: 0/1000
+   touch command          real -0.048  shuffled mean +0.001 sd 0.012  shuffles >= real: 1000/1000
+   nose-food motor        real +0.048  shuffled mean +0.001 sd 0.003  shuffles >= real: 0/1000
+   nose-food command      real +0.050  shuffled mean +0.001 sd 0.029  shuffles >= real: 56/1000
+   both reflexes right way round (motor): real False front +0.006 tail +0.001  shuffled 0 / 1000
+r_cook_m0_t15.txt n= 1000 alive real [0.457, 0.459, 0.465, 0.458] shuf [0.504, 0.504, 0.506, 0.505]
+   touch motor (PRIMARY)  real -0.006  shuffled mean -0.000 sd 0.010  shuffles >= real: 755/1000
+   touch command          real -0.081  shuffled mean -0.000 sd 0.030  shuffles >= real: 992/1000
+   nose-food motor        real -0.003  shuffled mean -0.000 sd 0.010  shuffles >= real: 603/1000
+   nose-food command      real -0.073  shuffled mean +0.001 sd 0.029  shuffles >= real: 991/1000
+   both reflexes right way round (motor): real False front +0.121 tail +0.128  shuffled 1 / 1000
+r_cook_m0_t30.txt n= 1000 alive real [0.249, 0.246, 0.26, 0.256] shuf [0.252, 0.053, 0.268, 0.258]
+   touch motor (PRIMARY)  real +0.001  shuffled mean +0.026 sd 0.024  shuffles >= real: 857/1000
+   touch command          real +0.004  shuffled mean +0.053 sd 0.053  shuffles >= real: 807/1000
+   nose-food motor        real +0.003  shuffled mean +0.001 sd 0.008  shuffles >= real: 432/1000
+   nose-food command      real +0.008  shuffled mean -0.000 sd 0.009  shuffles >= real: 169/1000
+   both reflexes right way round (motor): real False front +0.123 tail +0.121  shuffled 0 / 1000
+r_cook_m0_t60.txt n= 1000 alive real [0.054, 0.022, 0.084, 0.079] shuf [0.004, 0.001, 0.044, 0.022]
+   touch motor (PRIMARY)  real +0.028  shuffled mean +0.001 sd 0.003  shuffles >= real: 0/1000
+   touch command          real -0.032  shuffled mean +0.001 sd 0.015  shuffles >= real: 978/1000
+   nose-food motor        real +0.013  shuffled mean +0.003 sd 0.009  shuffles >= real: 123/1000
+   nose-food command      real +0.047  shuffled mean +0.004 sd 0.031  shuffles >= real: 72/1000
+   both reflexes right way round (motor): real False front +0.064 tail +0.036  shuffled 0 / 1000
+r_cook_m1_t15.txt n= 1000 alive real [0.457, 0.459, 0.465, 0.458] shuf [0.531, 0.53, 0.532, 0.531]
+   touch motor (PRIMARY)  real -0.006  shuffled mean +0.000 sd 0.009  shuffles >= real: 759/1000
+   touch command          real -0.081  shuffled mean -0.001 sd 0.037  shuffles >= real: 981/1000
+   nose-food motor        real -0.003  shuffled mean -0.001 sd 0.009  shuffles >= real: 605/1000
+   nose-food command      real -0.073  shuffled mean +0.000 sd 0.034  shuffles >= real: 978/1000
+   both reflexes right way round (motor): real False front +0.121 tail +0.128  shuffled 0 / 1000
+r_cook_m1_t30.txt n= 1000 alive real [0.249, 0.246, 0.26, 0.256] shuf [0.309, 0.238, 0.32, 0.313]
+   touch motor (PRIMARY)  real +0.001  shuffled mean +0.011 sd 0.018  shuffles >= real: 541/1000
+   touch command          real +0.004  shuffled mean +0.016 sd 0.032  shuffles >= real: 489/1000
+   nose-food motor        real +0.003  shuffled mean +0.000 sd 0.002  shuffles >= real: 202/1000
+   nose-food command      real +0.008  shuffled mean +0.000 sd 0.008  shuffles >= real: 142/1000
+   both reflexes right way round (motor): real False front +0.123 tail +0.121  shuffled 0 / 1000
+r_cook_m1_t60.txt n= 1000 alive real [0.054, 0.022, 0.084, 0.079] shuf [0.016, 0.001, 0.071, 0.05]
+   touch motor (PRIMARY)  real +0.028  shuffled mean +0.004 sd 0.003  shuffles >= real: 0/1000
+   touch command          real -0.032  shuffled mean +0.003 sd 0.017  shuffles >= real: 970/1000
+   nose-food motor        real +0.013  shuffled mean +0.004 sd 0.003  shuffles >= real: 5/1000
+   nose-food command      real +0.047  shuffled mean +0.002 sd 0.029  shuffles >= real: 60/1000
+   both reflexes right way round (motor): real False front +0.064 tail +0.036  shuffled 0 / 1000
