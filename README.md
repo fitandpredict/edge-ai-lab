@@ -22,6 +22,7 @@ caveats. If you run something, post your numbers under the video. That's the fun
 | 43 | I Gave a $15 Computer 22 MB Eyes. It Thinks This Dog Is a Cow | [`43-mirage-pi-zero`](43-mirage-pi-zero) | Cactus Mirage (22 MB vision model) on a Pi Zero 2 W: runner, logs, scores, demo page |
 | 53 | This $5 Chip Plays Chess. It Never Thinks Ahead. | [`53-tinypawn-chess`](53-tinypawn-chess) | TinyPawn against a look-ahead rival on the same ESP32-S3 |
 | 55 | I Put a Worm's Brain on a $5 Chip. It Ran the Wrong Way. | [`55-worm-brain`](55-worm-brain) | C. elegans wiring map running on an ESP32-S3, with a poke-the-worm page and shuffle tests |
+| 56 | I Taught Two AI Drones to Play Tag | [`56-drone-tag`](56-drone-tag) | Two AI drones learn tag by self-play in simulation, then both brains play the final on an ESP32-S3 |
 
 ## Layout
 

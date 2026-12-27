@@ -1,0 +1,4 @@
+round 1: blue crashes at 4.05 s, at the ceiling, height 3.00 m | gap at start 4.6, closest 0.24 at 2.03 s, end 0.88 | near misses under 40 cm 1 | top speed red 5.0 blue 2.9 | blue in top 50 cm 74%
+round 2: TAG at 2.15 s, at the open air, height 2.70 m | gap at start 4.6, closest 0.18 at 2.15 s, end 0.18 | near misses under 40 cm 0 | top speed red 4.8 blue 3.4 | blue in top 50 cm 14%
+round 3: red crashes at 5.53 s, at the wall, height 2.61 m | gap at start 4.8, closest 0.28 at 3.26 s, end 0.83 | near misses under 40 cm 3 | top speed red 5.0 blue 4.1 | blue in top 50 cm 64%
+round 4: TAG at 2.09 s, at the open air, height 2.60 m | gap at start 4.1, closest 0.20 at 2.09 s, end 0.20 | near misses under 40 cm 0 | top speed red 5.0 blue 3.5 | blue in top 50 cm 18%

@@ -1,0 +1,127 @@
+{
+ "run": "results/runs/idle_s1",
+ "info": {
+  "numbers_both": 13320,
+  "kib": 52,
+  "free_internal": 290828
+ },
+ "max_err": 2.384185791015625e-07,
+ "games": [
+  {
+   "seed": 0,
+   "mac": [
+    "runner crashed",
+    4.05
+   ],
+   "chip": [
+    "runner crashed",
+    4.05
+   ]
+  },
+  {
+   "seed": 1,
+   "mac": [
+    "tag",
+    2.15
+   ],
+   "chip": [
+    "tag",
+    2.15
+   ]
+  },
+  {
+   "seed": 2,
+   "mac": [
+    "chaser crashed",
+    5.53
+   ],
+   "chip": [
+    "chaser crashed",
+    5.53
+   ]
+  },
+  {
+   "seed": 3,
+   "mac": [
+    "tag",
+    2.09
+   ],
+   "chip": [
+    "tag",
+    2.09
+   ]
+  },
+  {
+   "seed": 4,
+   "mac": [
+    "tag",
+    4.49
+   ],
+   "chip": [
+    "tag",
+    4.49
+   ]
+  },
+  {
+   "seed": 5,
+   "mac": [
+    "tag",
+    2.15
+   ],
+   "chip": [
+    "tag",
+    2.15
+   ]
+  },
+  {
+   "seed": 6,
+   "mac": [
+    "runner crashed",
+    3.33
+   ],
+   "chip": [
+    "runner crashed",
+    3.33
+   ]
+  },
+  {
+   "seed": 7,
+   "mac": [
+    "chaser crashed",
+    5.27
+   ],
+   "chip": [
+    "chaser crashed",
+    5.27
+   ]
+  },
+  {
+   "seed": 8,
+   "mac": [
+    "chaser crashed",
+    5.96
+   ],
+   "chip": [
+    "chaser crashed",
+    5.96
+   ]
+  },
+  {
+   "seed": 9,
+   "mac": [
+    "runner crashed",
+    0.69
+   ],
+   "chip": [
+    "runner crashed",
+    0.69
+   ]
+  }
+ ],
+ "us_median": [
+  280.0,
+  280.0
+ ],
+ "us_both_median": 560.0,
+ "share_of_10ms_pct": 5.6
+}

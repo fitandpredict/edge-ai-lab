@@ -1,0 +1,122 @@
+{
+ "fair": {
+  "rival": {
+   "crash_pct": 9,
+   "crashes_per_10s": 0.16,
+   "median_s": 2.5,
+   "gap_m": 1.9,
+   "wall": 94,
+   "floor": 7,
+   "ceiling": 0,
+   "chaser_moved_m": 3.5,
+   "chaser_crash_pct": 24
+  },
+  "hovers": {
+   "crash_pct": 43,
+   "crashes_per_10s": 0.63,
+   "median_s": 2.2,
+   "gap_m": 3.1,
+   "wall": 99,
+   "floor": 1,
+   "ceiling": 0,
+   "chaser_moved_m": 0.37,
+   "chaser_crash_pct": 0
+  }
+ },
+ "fair_s2": {
+  "rival": {
+   "crash_pct": 65,
+   "crashes_per_10s": 3.1,
+   "median_s": 0.5,
+   "gap_m": 4.2,
+   "wall": 91,
+   "floor": 1,
+   "ceiling": 10,
+   "chaser_moved_m": 2.14,
+   "chaser_crash_pct": 14
+  },
+  "hovers": {
+   "crash_pct": 97,
+   "crashes_per_10s": 4.35,
+   "median_s": 0.7,
+   "gap_m": 5.2,
+   "wall": 89,
+   "floor": 4,
+   "ceiling": 9,
+   "chaser_moved_m": 0.21,
+   "chaser_crash_pct": 0
+  }
+ },
+ "fair_s3": {
+  "rival": {
+   "crash_pct": 12,
+   "crashes_per_10s": 0.3,
+   "median_s": 1.7,
+   "gap_m": 1.1,
+   "wall": 87,
+   "floor": 2,
+   "ceiling": 13,
+   "chaser_moved_m": 3.89,
+   "chaser_crash_pct": 27
+  },
+  "hovers": {
+   "crash_pct": 34,
+   "crashes_per_10s": 0.44,
+   "median_s": 2.7,
+   "gap_m": 2.9,
+   "wall": 79,
+   "floor": 2,
+   "ceiling": 20,
+   "chaser_moved_m": 0.43,
+   "chaser_crash_pct": 0
+  }
+ },
+ "mixed_s1": {
+  "rival": {
+   "crash_pct": 22,
+   "crashes_per_10s": 0.43,
+   "median_s": 2.5,
+   "gap_m": 1.2,
+   "wall": 46,
+   "floor": 56,
+   "ceiling": 0,
+   "chaser_moved_m": 3.45,
+   "chaser_crash_pct": 19
+  },
+  "hovers": {
+   "crash_pct": 79,
+   "crashes_per_10s": 1.84,
+   "median_s": 2.5,
+   "gap_m": 5.2,
+   "wall": 85,
+   "floor": 16,
+   "ceiling": 0,
+   "chaser_moved_m": 0.29,
+   "chaser_crash_pct": 0
+  }
+ },
+ "mixed_s2": {
+  "rival": {
+   "crash_pct": 15,
+   "crashes_per_10s": 0.39,
+   "median_s": 3.6,
+   "gap_m": 2.3,
+   "wall": 70,
+   "floor": 32,
+   "ceiling": 0,
+   "chaser_moved_m": 3.19,
+   "chaser_crash_pct": 41
+  },
+  "hovers": {
+   "crash_pct": 44,
+   "crashes_per_10s": 0.56,
+   "median_s": 5.5,
+   "gap_m": 3.6,
+   "wall": 97,
+   "floor": 3,
+   "ceiling": 0,
+   "chaser_moved_m": 0.43,
+   "chaser_crash_pct": 1
+  }
+ }
+}
