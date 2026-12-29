@@ -1,0 +1,40 @@
+--- a/prboom/CMakeLists.txt
++++ b/prboom/CMakeLists.txt
+@@ -104,3 +104,6 @@
+ set_property(SOURCE r_bsp.c r_segs.c r_draw.c r_plane.c r_things.c
+     r_data.c r_patch.c r_flashpatch.c r_main.c tables.c
+     APPEND PROPERTY COMPILE_DEFINITIONS DOOM_FAST_FIXED_DIV=1)
++
++# The code uses C23 true/false; ESP-IDF 5.4 defaults to gnu17 (6.x does not).
++target_compile_options(${COMPONENT_LIB} PRIVATE -std=gnu23)
+--- a/prboom/g_game.c
++++ b/prboom/g_game.c
+@@ -283,6 +283,9 @@
+   return b;
+ }
+ 
++/* Runs once per tic, after the buttons are read and before the world moves (the arena and its players) */
++void (*G_BeforeTic)(void);
++
+ /* Doomek: when set, the bot plays instead of the keyboard */
+ void (*G_BotTiccmd)(ticcmd_t *cmd);
+ 
+@@ -829,6 +832,8 @@
+             }
+         }
+     }
++
++    if (G_BeforeTic && !demoplayback && gamestate == GS_LEVEL) G_BeforeTic();
+ 
+     // check for special buttons
+     for (i=0; i<MAXPLAYERS; i++) {
+--- a/prboom/include/g_game.h
++++ b/prboom/include/g_game.h
+@@ -62,6 +62,7 @@
+ void G_EndGame(void); /* cph - make m_menu.c call a G_* function for this */
+ void G_Ticker(void);
+ extern void (*G_BotTiccmd)(ticcmd_t *cmd);
++extern void (*G_BeforeTic)(void);
+ void G_ReloadDefaults(void);     // killough 3/1/98: loads game defaults
+ void G_SaveGameName(char *, size_t, int, boolean); /* killough 3/22/98: sets savegame filename */
+ void G_SetFastParms(int);        // killough 4/10/98: sets -fast parameters

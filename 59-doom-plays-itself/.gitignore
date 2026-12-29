@@ -1,0 +1,16 @@
+# fetched by setup.sh
+third_party/
+firmware/doom/components/prboom/
+firmware/doom/components/prboom-wad-tables/
+# the game files
+wad/
+*.wad
+# build outputs and trained nets
+build/
+managed_components/
+sdkconfig
+sdkconfig.old
+__pycache__/
+.venv/
+*.pt
+*.npz

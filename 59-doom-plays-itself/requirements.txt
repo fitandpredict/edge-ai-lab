@@ -1,0 +1,4 @@
+numpy
+pillow      # mac/render_round.py, tools/record.py sheet
+pyserial    # tools/ that talk to the board
+torch       # only to train or export Eyes

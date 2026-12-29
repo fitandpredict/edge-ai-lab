@@ -1,0 +1,15 @@
+dice      100 rounds: alive mean  19.3 s, median  19.2, 6.5 to 36.9, full two minutes 0; kills 0.09 a round; hits 382 of 3660 shots
+worm      100 rounds: alive mean  23.2 s, median  21.8, 9.3 to 70.3, full two minutes 0; kills 0.27 a round; hits 418 of 5724 shots
+fly       100 rounds: alive mean  25.0 s, median  24.1, 12.8 to 54.9, full two minutes 0; kills 0.00 a round; hits 85 of 6174 shots
+insider   100 rounds: alive mean  55.1 s, median  50.5, 23.7 to 120.0, full two minutes 2; kills 2.77 a round; hits 2902 of 11420 shots
+eyes      100 rounds: alive mean  67.6 s, median  61.3, 21.7 to 120.0, full two minutes 3; kills 4.17 a round; hits 3802 of 14132 shots
+worm-numb 100 rounds: alive mean  17.2 s, median  16.8, 11.1 to 29.8, full two minutes 0; kills 0.00 a round; hits 0 of 4200 shots
+fly-numb  100 rounds: alive mean  21.1 s, median  20.4, 10.6 to 35.6, full two minutes 0; kills 0.00 a round; hits 245 of 5183 shots
+worm minus dice, same seeds: +4.0 s (95% range +1.6 to +6.3), better in 56%
+worm minus worm-numb, same seeds: +6.1 s (95% range +4.1 to +8.0), better in 76%
+fly minus dice, same seeds: +5.8 s (95% range +4.0 to +7.6), better in 74%
+fly minus fly-numb, same seeds: +3.9 s (95% range +2.1 to +5.8), better in 64%
+insider minus dice, same seeds: +35.8 s (95% range +30.8 to +40.8), better in 97%
+eyes minus dice, same seeds: +48.3 s (95% range +43.3 to +53.3), better in 100%
+worm-numb minus dice, same seeds: -2.1 s (95% range -3.2 to -1.0), better in 27%
+fly-numb minus dice, same seeds: +1.9 s (95% range +0.4 to +3.3), better in 60%

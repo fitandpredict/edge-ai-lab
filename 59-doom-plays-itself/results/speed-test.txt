@@ -1,0 +1,642 @@
+RUN 0
+DOOM screen at 0x3C, 400 kHz
+STANDIN internal before: 145343 free, largest 51200
+STANDIN scratch 32944 bytes; widest net that fits in fast memory: w8
+STANDIN alone: mode 1, w8 internal, 420864 multiplications, 15568 weights, 6158 us, layers that differ from plain C: 0
+STANDIN layers (normal first layer), us: 10208 924 612 201 275 108 178
+STANDIN layers (depthwise first layer), us: 3879 924 624 215 284 108 178
+STANDIN alone: mode 3, w16 PSRAM, 1234944 multiplications, 36480 weights, 13115 us, layers that differ from plain C: 0
+STANDIN layers (normal first layer), us: 20533 1043 1457 395 649 230 732
+STANDIN layers (depthwise first layer), us: 7410 1054 1446 397 650 231 733
+STANDIN alone: mode 4, w32 PSRAM, 4042752 multiplications, 94464 weights, 29503 us, layers that differ from plain C: 0
+STANDIN layers (normal first layer), us: 40737 3126 3308 1592 2029 478 2714
+STANDIN layers (depthwise first layer), us: 14197 3129 3312 1592 2030 478 2715
+STANDIN alone: mode 5, w48 PSRAM, 8423424 multiplications, 173952 weights, 47218 us, layers that differ from plain C: 0
+STANDIN layers (normal first layer), us: 61025 4541 5468 2357 4234 1073 5288
+STANDIN layers (depthwise first layer), us: 20983 4548 5471 2361 4234 1073 5287
+STANDIN internal after: 66339 free, largest 31744
+
+prboom v2.5.0 (http://prboom.sourceforge.net/)
+Z_Init: level arena reserved (1024 KB)
+preinitgfxM_LoadDefaults: Load system defaults.
+ default file: prboom.cfg
+IWAD found: doom2.wad
+I (3118) i_system: doom2.wad @0x3c950000
+PrBoom (built Dec 28 2026), playing: DOOM Shareware
+PrBoom is released under the GNU General Public license v2.0.
+You are welcome to redistribute it under certain conditions.
+It comes with ABSOLUTELY NO WARRANTY. See the file COPYING for details.
+V_Init: allocate screens.
+D_InitNetGame: Checking for network game.
+W_Init: Init WADfiles.
+I (3118) i_system: doom2.wad @0x3c950000
+ adding doom2.wad
+I_Open: open doom2.gwa failed
+I (3128) i_system: prboom-plus.wad @0x3cd90000
+ adding prboom-plus.wad
+I_Open: open prboom-plus.gwa failed
+W_InitCache
+
+M_Init: Init miscellaneous info.
+R_Init: Init DOOM refresh daemon - 
+R_LoadTrigTables: Endianness...ok.
+R_InitData: Textures Flats Sprites Tranmap build [        ]........
+R_Init: R_InitPlanes R_InitLightTables R_InitSkyMap R_InitTranslationsTables R_InitPatches 
+P_Init: Init Playloop state.
+I_Init: Setting up machine state.
+DOOM buzzer: DP* sounds on GPIO2
+S_Init: Setting up sound.
+S_Init: default sfx volume 8
+HU_Init: Setting up heads up display.
+I_InitGraphics: 320x170
+I_UpdateVideoMode: 320x170
+V_InitMode: using 8 bit video mode
+I_SetRes: Using resolution 320x170
+ST_Init: Init status bar.
+I (4898) main_task: Returned from app_main()
+BLOCK 0 mode 0 ms 4780 frames 27 work 6300 max 6478 runs 0 each 0
+DOOM 5.5 fps, tics 7.1/s, shrink 2058 us, picture 3994 us, screen 25659 us (errors 0), free: internal 46 KB (largest 31), PSRAM 5476 KB
+BLOCK 1 mode 0 ms 1009 frames 34 work 6293 max 6322 runs 0 each 0
+BLOCK 2 mode 0 ms 978 frames 33 work 6292 max 6324 runs 0 each 0
+BLOCK 3 mode 0 ms 1008 frames 34 work 6293 max 6321 runs 0 each 0
+G_DoPlayDemo: playing demo with doom/doom2 v1.9 compatibility
+DOOM 33.4 fps, tics 27.1/s, shrink 2040 us, picture 3983 us, screen 25660 us (errors 0), free: internal 46 KB (largest 31), PSRAM 5206 KB
+BLOCK 4 mode 0 ms 2260 frames 75 work 11156 max 86221 runs 0 each 0
+BLOCK 5 mode 0 ms 896 frames 30 work 9187 max 10434 runs 0 each 0
+BLOCK 6 mode 0 ms 986 frames 33 work 7919 max 10176 runs 0 each 0
+BLOCK 7 mode 0 ms 989 frames 33 work 10675 max 20868 runs 0 each 0
+BLOCK 8 mode 0 ms 1020 frames 34 work 11560 max 19058 runs 0 each 0
+DOOM 33.3 fps, tics 34.9/s, shrink 2083 us, picture 4016 us, screen 25876 us (errors 0), free: internal 46 KB (largest 31), PSRAM 5028 KB
+BLOCK 9 mode 0 ms 990 frames 33 work 10096 max 13621 runs 0 each 0
+BLOCK 10 mode 0 ms 989 frames 33 work 10888 max 13766 runs 0 each 0
+BLOCK 11 mode 0 ms 1019 frames 34 work 12112 max 16448 runs 0 each 0
+BLOCK 12 mode 0 ms 989 frames 33 work 11168 max 14218 runs 0 each 0
+BLOCK 13 mode 0 ms 1018 frames 34 work 9593 max 11489 runs 0 each 0
+DOOM 33.3 fps, tics 34.9/s, shrink 2072 us, picture 4027 us, screen 25896 us (errors 0), free: internal 46 KB (largest 31), PSRAM 4863 KB
+BLOCK 14 mode 0 ms 989 frames 33 work 9775 max 11509 runs 0 each 0
+BLOCK 15 mode 0 ms 988 frames 33 work 9683 max 11898 runs 0 each 0
+BLOCK 16 mode 0 ms 1018 frames 34 work 9641 max 11134 runs 0 each 0
+BLOCK 17 mode 0 ms 988 frames 33 work 10018 max 11760 runs 0 each 0
+BLOCK 18 mode 0 ms 989 frames 33 work 9970 max 11990 runs 0 each 0
+DOOM 33.3 fps, tics 34.9/s, shrink 2079 us, picture 4028 us, screen 25889 us (errors 0), free: internal 46 KB (largest 31), PSRAM 4818 KB
+BLOCK 19 mode 0 ms 1020 frames 34 work 9978 max 11898 runs 0 each 0
+BLOCK 20 mode 0 ms 988 frames 33 work 8880 max 11143 runs 0 each 0
+BLOCK 21 mode 0 ms 989 frames 33 work 9892 max 13521 runs 0 each 0
+BLOCK 22 mode 0 ms 1019 frames 34 work 10941 max 12120 runs 0 each 0
+BLOCK 23 mode 0 ms 988 frames 33 work 9381 max 10965 runs 0 each 0
+DOOM 33.3 fps, tics 34.9/s, shrink 2088 us, picture 4027 us, screen 25893 us (errors 0), free: internal 46 KB (largest 31), PSRAM 4792 KB
+BLOCK 24 mode 0 ms 990 frames 33 work 9195 max 12248 runs 0 each 0
+BLOCK 25 mode 0 ms 1018 frames 34 work 10252 max 11834 runs 0 each 0
+BLOCK 26 mode 0 ms 989 frames 33 work 11256 max 14032 runs 0 each 0
+BLOCK 27 mode 0 ms 1020 frames 34 work 11744 max 14126 runs 0 each 0
+BLOCK 28 mode 0 ms 989 frames 33 work 10660 max 12623 runs 0 each 0
+DOOM 33.3 fps, tics 35.1/s, shrink 2056 us, picture 4034 us, screen 25899 us (errors 0), free: internal 46 KB (largest 31), PSRAM 4725 KB
+BLOCK 29 mode 0 ms 991 frames 33 work 10813 max 13596 runs 0 each 0
+BLOCK 30 mode 0 ms 990 frames 33 work 10876 max 12535 runs 0 each 0
+BLOCK 31 mode 0 ms 1019 frames 34 work 9135 max 10021 runs 0 each 0
+BLOCK 32 mode 0 ms 988 frames 33 work 10884 max 13406 runs 0 each 0
+BLOCK 33 mode 0 ms 1018 frames 34 work 12126 max 14735 runs 0 each 0
+DOOM 33.3 fps, tics 34.9/s, shrink 2047 us, picture 4026 us, screen 25895 us (errors 0), free: internal 46 KB (largest 31), PSRAM 4699 KB
+BLOCK 34 mode 0 ms 990 frames 33 work 11189 max 13928 runs 0 each 0
+BLOCK 35 mode 0 ms 989 frames 33 work 11659 max 14558 runs 0 each 0
+BLOCK 36 mode 0 ms 1018 frames 34 work 12872 max 14268 runs 0 each 0
+BLOCK 37 mode 0 ms 988 frames 33 work 12724 max 14059 runs 0 each 0
+BLOCK 38 mode 0 ms 989 frames 33 work 12826 max 14883 runs 0 each 0
+DOOM 33.3 fps, tics 34.9/s, shrink 2051 us, picture 4011 us, screen 25906 us (errors 0), free: internal 46 KB (largest 31), PSRAM 4637 KB
+BLOCK 39 mode 0 ms 1020 frames 34 work 13213 max 15283 runs 0 each 0
+BLOCK 40 mode 0 ms 989 frames 33 work 13422 max 15778 runs 0 each 0
+RUN 1
+DOOM screen at 0x3C, 400 kHz
+STANDIN internal before: 145343 free, largest 51200
+STANDIN scratch 32944 bytes; widest net that fits in fast memory: w8
+STANDIN alone: mode 1, w8 internal, 420864 multiplications, 15568 weights, 6158 us, layers that differ from plain C: 0
+STANDIN layers (normal first layer), us: 10207 924 613 202 274 107 177
+STANDIN layers (depthwise first layer), us: 3879 924 624 216 283 109 178
+STANDIN alone: mode 3, w16 PSRAM, 1234944 multiplications, 36480 weights, 13117 us, layers that differ from plain C: 0
+STANDIN layers (normal first layer), us: 20516 1040 1457 395 649 231 732
+STANDIN layers (depthwise first layer), us: 7409 1056 1446 397 650 231 733
+STANDIN alone: mode 4, w32 PSRAM, 4042752 multiplications, 94464 weights, 29503 us, layers that differ from plain C: 0
+STANDIN layers (normal first layer), us: 40736 3126 3308 1592 2030 478 2714
+STANDIN layers (depthwise first layer), us: 14197 3130 3312 1593 2030 478 2715
+STANDIN alone: mode 5, w48 PSRAM, 8423424 multiplications, 173952 weights, 47219 us, layers that differ from plain C: 0
+STANDIN layers (normal first layer), us: 61024 4540 5467 2357 4235 1072 5288
+STANDIN layers (depthwise first layer), us: 20983 4546 5470 2361 4234 1073 5287
+STANDIN internal after: 66339 free, largest 31744
+
+prboom v2.5.0 (http://prboom.sourceforge.net/)
+Z_Init: level arena reserved (1024 KB)
+preinitgfxM_LoadDefaults: Load system defaults.
+ default file: prboom.cfg
+IWAD found: doom2.wad
+I (3118) i_system: doom2.wad @0x3c950000
+PrBoom (built Dec 28 2026), playing: DOOM Shareware
+PrBoom is released under the GNU General Public license v2.0.
+You are welcome to redistribute it under certain conditions.
+It comes with ABSOLUTELY NO WARRANTY. See the file COPYING for details.
+V_Init: allocate screens.
+D_InitNetGame: Checking for network game.
+W_Init: Init WADfiles.
+I (3118) i_system: doom2.wad @0x3c950000
+ adding doom2.wad
+I_Open: open doom2.gwa failed
+I (3128) i_system: prboom-plus.wad @0x3cd90000
+ adding prboom-plus.wad
+I_Open: open prboom-plus.gwa failed
+W_InitCache
+
+M_Init: Init miscellaneous info.
+R_Init: Init DOOM refresh daemon - 
+R_LoadTrigTables: Endianness...ok.
+R_InitData: Textures Flats Sprites Tranmap build [        ]........
+R_Init: R_InitPlanes R_InitLightTables R_InitSkyMap R_InitTranslationsTables R_InitPatches 
+P_Init: Init Playloop state.
+I_Init: Setting up machine state.
+DOOM buzzer: DP* sounds on GPIO2
+S_Init: Setting up sound.
+S_Init: default sfx volume 8
+HU_Init: Setting up heads up display.
+I_InitGraphics: 320x170
+I_UpdateVideoMode: 320x170
+V_InitMode: using 8 bit video mode
+I_SetRes: Using resolution 320x170
+ST_Init: Init status bar.
+I (5278) main_task: Returned from app_main()
+DOOM 2.9 fps, tics 4.5/s, shrink 2241 us, picture 4010 us, screen 25724 us (errors 0), free: internal 46 KB (largest 31), PSRAM 5476 KB
+BLOCK 0 mode 1 ms 5176 frames 27 work 6982 max 7084 runs 382 each 7791
+BLOCK 1 mode 1 ms 981 frames 33 work 7002 max 7090 runs 118 each 8264
+BLOCK 2 mode 1 ms 1011 frames 34 work 7007 max 7070 runs 123 each 8211
+BLOCK 3 mode 1 ms 981 frames 33 work 7001 max 7057 runs 119 each 8246
+G_DoPlayDemo: playing demo with doom/doom2 v1.9 compatibility
+DOOM 33.2 fps, tics 29.7/s, shrink 2265 us, picture 3992 us, screen 25719 us (errors 0), free: internal 46 KB (largest 31), PSRAM 5206 KB
+BLOCK 4 mode 1 ms 2278 frames 75 work 8881 max 99478 runs 282 each 8089
+BLOCK 5 mode 1 ms 871 frames 29 work 10522 max 11613 runs 98 each 8866
+BLOCK 6 mode 1 ms 991 frames 33 work 9079 max 12987 runs 112 each 8817
+BLOCK 7 mode 1 ms 1024 frames 34 work 12176 max 21992 runs 112 each 9150
+BLOCK 8 mode 1 ms 996 frames 33 work 13312 max 20210 runs 107 each 9321
+DOOM 33.2 fps, tics 32.2/s, shrink 2277 us, picture 4015 us, screen 25989 us (errors 0), free: internal 46 KB (largest 31), PSRAM 5046 KB
+BLOCK 9 mode 1 ms 995 frames 33 work 11514 max 15812 runs 110 each 9060
+BLOCK 10 mode 1 ms 994 frames 33 work 12516 max 16310 runs 108 each 9209
+BLOCK 11 mode 1 ms 994 frames 33 work 13846 max 18935 runs 107 each 9304
+BLOCK 12 mode 1 ms 994 frames 33 work 12768 max 15895 runs 108 each 9189
+BLOCK 13 mode 1 ms 1024 frames 34 work 10918 max 14535 runs 113 each 9062
+DOOM 33.1 fps, tics 34.9/s, shrink 2230 us, picture 4032 us, screen 26050 us (errors 0), free: internal 46 KB (largest 31), PSRAM 4863 KB
+BLOCK 14 mode 1 ms 994 frames 33 work 11173 max 13066 runs 110 each 9025
+BLOCK 15 mode 1 ms 993 frames 33 work 11086 max 14614 runs 110 each 9026
+BLOCK 16 mode 1 ms 994 frames 33 work 11058 max 13781 runs 110 each 9016
+BLOCK 17 mode 1 ms 993 frames 33 work 11468 max 14650 runs 110 each 9036
+BLOCK 18 mode 1 ms 1024 frames 34 work 11300 max 14059 runs 114 each 9030
+DOOM 33.1 fps, tics 34.9/s, shrink 2260 us, picture 4030 us, screen 26035 us (errors 0), free: internal 46 KB (largest 31), PSRAM 4826 KB
+BLOCK 19 mode 1 ms 996 frames 33 work 11430 max 13719 runs 109 each 9101
+BLOCK 20 mode 1 ms 993 frames 33 work 10174 max 13436 runs 111 each 8962
+BLOCK 21 mode 1 ms 994 frames 33 work 11410 max 14470 runs 109 each 9118
+BLOCK 22 mode 1 ms 995 frames 33 work 12753 max 15436 runs 107 each 9314
+BLOCK 23 mode 1 ms 1023 frames 34 work 10780 max 13666 runs 113 each 9027
+DOOM 33.1 fps, tics 34.9/s, shrink 2254 us, picture 4032 us, screen 26039 us (errors 0), free: internal 46 KB (largest 31), PSRAM 4789 KB
+BLOCK 24 mode 1 ms 994 frames 33 work 10469 max 12509 runs 110 each 9029
+BLOCK 25 mode 1 ms 994 frames 33 work 11858 max 14748 runs 109 each 9124
+BLOCK 26 mode 1 ms 994 frames 33 work 12989 max 16899 runs 108 each 9238
+BLOCK 27 mode 1 ms 996 frames 33 work 13652 max 16305 runs 105 each 9433
+BLOCK 28 mode 1 ms 994 frames 33 work 12417 max 13716 runs 108 each 9233
+DOOM 33.1 fps, tics 35.1/s, shrink 2258 us, picture 4037 us, screen 26057 us (errors 0), free: internal 46 KB (largest 31), PSRAM 4734 KB
+BLOCK 29 mode 1 ms 1026 frames 34 work 12519 max 16160 runs 111 each 9235
+BLOCK 30 mode 1 ms 994 frames 33 work 12359 max 14418 runs 108 each 9204
+BLOCK 31 mode 1 ms 993 frames 33 work 10491 max 12708 runs 111 each 8982
+BLOCK 32 mode 1 ms 993 frames 33 work 12633 max 15499 runs 107 each 9263
+BLOCK 33 mode 1 ms 994 frames 33 work 14128 max 16531 runs 106 each 9378
+DOOM 33.1 fps, tics 34.9/s, shrink 2221 us, picture 4027 us, screen 26052 us (errors 0), free: internal 46 KB (largest 31), PSRAM 4704 KB
+BLOCK 34 mode 1 ms 996 frames 33 work 13007 max 16010 runs 107 each 9318
+BLOCK 35 mode 1 ms 1024 frames 34 work 13347 max 16724 runs 110 each 9325
+BLOCK 36 mode 1 ms 994 frames 33 work 14996 max 16379 runs 104 each 9528
+BLOCK 37 mode 1 ms 994 frames 33 work 14852 max 16498 runs 104 each 9542
+BLOCK 38 mode 1 ms 994 frames 33 work 14889 max 17745 runs 105 each 9505
+DOOM 33.1 fps, tics 34.9/s, shrink 2246 us, picture 4019 us, screen 26075 us (errors 0), free: internal 46 KB (largest 31), PSRAM 4646 KB
+BLOCK 39 mode 1 ms 996 frames 33 work 15444 max 18595 runs 104 each 9595
+BLOCK 40 mode 1 ms 994 frames 33 work 15530 max 17854 runs 103 each 9624
+RUN 3
+DOOM screen at 0x3C, 400 kHz
+STANDIN internal before: 145343 free, largest 51200
+STANDIN scratch 32944 bytes; widest net that fits in fast memory: w8
+STANDIN alone: mode 1, w8 internal, 420864 multiplications, 15568 weights, 6158 us, layers that differ from plain C: 0
+STANDIN layers (normal first layer), us: 10208 923 612 201 275 108 178
+STANDIN layers (depthwise first layer), us: 3879 924 624 216 283 109 178
+STANDIN alone: mode 3, w16 PSRAM, 1234944 multiplications, 36480 weights, 13117 us, layers that differ from plain C: 0
+STANDIN layers (normal first layer), us: 20516 1041 1456 395 649 230 733
+STANDIN layers (depthwise first layer), us: 7409 1056 1446 396 650 231 733
+STANDIN alone: mode 4, w32 PSRAM, 4042752 multiplications, 94464 weights, 29503 us, layers that differ from plain C: 0
+STANDIN layers (normal first layer), us: 40737 3126 3308 1592 2029 478 2714
+STANDIN layers (depthwise first layer), us: 14197 3130 3312 1593 2030 478 2715
+STANDIN alone: mode 5, w48 PSRAM, 8423424 multiplications, 173952 weights, 47219 us, layers that differ from plain C: 0
+STANDIN layers (normal first layer), us: 61025 4541 5467 2356 4235 1072 5288
+STANDIN layers (depthwise first layer), us: 20983 4546 5470 2360 4234 1073 5287
+STANDIN internal after: 66339 free, largest 31744
+
+prboom v2.5.0 (http://prboom.sourceforge.net/)
+Z_Init: level arena reserved (1024 KB)
+preinitgfxM_LoadDefaults: Load system defaults.
+ default file: prboom.cfg
+IWAD found: doom2.wad
+I (3118) i_system: doom2.wad @0x3c950000
+PrBoom (built Dec 28 2026), playing: DOOM Shareware
+PrBoom is released under the GNU General Public license v2.0.
+You are welcome to redistribute it under certain conditions.
+It comes with ABSOLUTELY NO WARRANTY. See the file COPYING for details.
+V_Init: allocate screens.
+D_InitNetGame: Checking for network game.
+W_Init: Init WADfiles.
+I (3128) i_system: doom2.wad @0x3c950000
+ adding doom2.wad
+I_Open: open doom2.gwa failed
+I (3128) i_system: prboom-plus.wad @0x3cd90000
+ adding prboom-plus.wad
+I_Open: open prboom-plus.gwa failed
+W_InitCache
+
+M_Init: Init miscellaneous info.
+R_Init: Init DOOM refresh daemon - 
+R_LoadTrigTables: Endianness...ok.
+R_InitData: Textures Flats Sprites Tranmap build [        ]........
+R_Init: R_InitPlanes R_InitLightTables R_InitSkyMap R_InitTranslationsTables R_InitPatches 
+P_Init: Init Playloop state.
+I_Init: Setting up machine state.
+DOOM buzzer: DP* sounds on GPIO2
+S_Init: Setting up sound.
+S_Init: default sfx volume 8
+HU_Init: Setting up heads up display.
+I_InitGraphics: 320x170
+I_UpdateVideoMode: 320x170
+V_InitMode: using 8 bit video mode
+I_SetRes: Using resolution 320x170
+ST_Init: Init status bar.
+I (5208) main_task: Returned from app_main()
+DOOM 3.3 fps, tics 4.9/s, shrink 2094 us, picture 4002 us, screen 25756 us (errors 0), free: internal 46 KB (largest 31), PSRAM 5476 KB
+BLOCK 0 mode 3 ms 5110 frames 27 work 7087 max 7299 runs 182 each 15987
+BLOCK 1 mode 3 ms 982 frames 33 work 7113 max 7270 runs 57 each 17128
+BLOCK 2 mode 3 ms 1012 frames 34 work 7102 max 7358 runs 59 each 17112
+BLOCK 3 mode 3 ms 1012 frames 34 work 7106 max 7320 runs 59 each 17115
+G_DoPlayDemo: playing demo with doom/doom2 v1.9 compatibility
+DOOM 33.1 fps, tics 29.3/s, shrink 2225 us, picture 3987 us, screen 25758 us (errors 0), free: internal 46 KB (largest 31), PSRAM 5206 KB
+BLOCK 4 mode 3 ms 2265 frames 74 work 14745 max 112843 runs 133 each 17001
+BLOCK 5 mode 3 ms 903 frames 30 work 11612 max 13218 runs 48 each 18977
+BLOCK 6 mode 3 ms 993 frames 33 work 10095 max 13500 runs 53 each 18708
+BLOCK 7 mode 3 ms 996 frames 33 work 13762 max 24956 runs 50 each 19829
+BLOCK 8 mode 3 ms 997 frames 33 work 14863 max 22666 runs 50 each 20057
+DOOM 33.2 fps, tics 32.4/s, shrink 2114 us, picture 4018 us, screen 26040 us (errors 0), free: internal 46 KB (largest 31), PSRAM 5046 KB
+BLOCK 9 mode 3 ms 997 frames 33 work 12866 max 17143 runs 51 each 19478
+BLOCK 10 mode 3 ms 996 frames 33 work 13906 max 19419 runs 50 each 19851
+BLOCK 11 mode 3 ms 1026 frames 34 work 15445 max 21449 runs 52 each 19955
+BLOCK 12 mode 3 ms 995 frames 33 work 13996 max 17849 runs 50 each 19767
+BLOCK 13 mode 3 ms 995 frames 33 work 12302 max 15718 runs 51 each 19447
+DOOM 33.1 fps, tics 34.9/s, shrink 2242 us, picture 4031 us, screen 26095 us (errors 0), free: internal 46 KB (largest 31), PSRAM 4867 KB
+BLOCK 14 mode 3 ms 995 frames 33 work 12260 max 15233 runs 52 each 19170
+BLOCK 15 mode 3 ms 994 frames 33 work 12178 max 16917 runs 52 each 19146
+BLOCK 16 mode 3 ms 995 frames 33 work 12206 max 13715 runs 52 each 19188
+BLOCK 17 mode 3 ms 995 frames 33 work 12687 max 14570 runs 52 each 19221
+BLOCK 18 mode 3 ms 1025 frames 34 work 12523 max 14538 runs 53 each 19347
+DOOM 33.1 fps, tics 35.1/s, shrink 2246 us, picture 4030 us, screen 26072 us (errors 0), free: internal 46 KB (largest 31), PSRAM 4829 KB
+BLOCK 19 mode 3 ms 997 frames 33 work 12607 max 15133 runs 51 each 19425
+BLOCK 20 mode 3 ms 995 frames 33 work 11223 max 15617 runs 52 each 19071
+BLOCK 21 mode 3 ms 995 frames 33 work 12785 max 15515 runs 51 each 19584
+BLOCK 22 mode 3 ms 996 frames 33 work 14148 max 17297 runs 50 each 19988
+BLOCK 23 mode 3 ms 994 frames 33 work 12061 max 15236 runs 51 each 19370
+DOOM 33.1 fps, tics 34.9/s, shrink 2132 us, picture 4032 us, screen 26080 us (errors 0), free: internal 46 KB (largest 31), PSRAM 4792 KB
+BLOCK 24 mode 3 ms 996 frames 33 work 11784 max 15061 runs 52 each 19218
+BLOCK 25 mode 3 ms 1025 frames 34 work 13067 max 16118 runs 53 each 19441
+BLOCK 26 mode 3 ms 995 frames 33 work 14227 max 18300 runs 50 each 19820
+BLOCK 27 mode 3 ms 997 frames 33 work 15066 max 18939 runs 50 each 20100
+BLOCK 28 mode 3 ms 995 frames 33 work 13999 max 16045 runs 50 each 19953
+DOOM 33.1 fps, tics 34.9/s, shrink 2239 us, picture 4037 us, screen 26091 us (errors 0), free: internal 46 KB (largest 31), PSRAM 4734 KB
+BLOCK 29 mode 3 ms 997 frames 33 work 14011 max 17407 runs 50 each 19898
+BLOCK 30 mode 3 ms 996 frames 33 work 13979 max 17007 runs 50 each 19884
+BLOCK 31 mode 3 ms 995 frames 33 work 11817 max 13850 runs 51 each 19375
+BLOCK 32 mode 3 ms 995 frames 33 work 13789 max 17837 runs 51 each 19579
+BLOCK 33 mode 3 ms 1025 frames 34 work 15581 max 18732 runs 51 each 20114
+DOOM 33.1 fps, tics 35.1/s, shrink 2240 us, picture 4026 us, screen 26093 us (errors 0), free: internal 46 KB (largest 31), PSRAM 4704 KB
+BLOCK 34 mode 3 ms 997 frames 33 work 14462 max 17725 runs 50 each 19985
+BLOCK 35 mode 3 ms 995 frames 33 work 14974 max 18675 runs 49 each 20253
+BLOCK 36 mode 3 ms 995 frames 33 work 16574 max 19196 runs 48 each 20635
+BLOCK 37 mode 3 ms 995 frames 33 work 16311 max 18853 runs 49 each 20505
+BLOCK 38 mode 3 ms 995 frames 33 work 16519 max 19729 runs 48 each 20692
+DOOM 33.1 fps, tics 34.9/s, shrink 2241 us, picture 4018 us, screen 26102 us (errors 0), free: internal 46 KB (largest 31), PSRAM 4650 KB
+BLOCK 39 mode 3 ms 997 frames 33 work 17066 max 20420 runs 48 each 20846
+BLOCK 40 mode 3 ms 995 frames 33 work 17223 max 20113 runs 47 each 20946
+RUN 4
+DOOM screen at 0x3C, 400 kHz
+STANDIN internal before: 145343 free, largest 51200
+STANDIN scratch 32944 bytes; widest net that fits in fast memory: w8
+STANDIN alone: mode 1, w8 internal, 420864 multiplications, 15568 weights, 6158 us, layers that differ from plain C: 0
+STANDIN layers (normal first layer), us: 10207 924 612 202 274 108 177
+STANDIN layers (depthwise first layer), us: 3879 924 624 215 283 109 178
+STANDIN alone: mode 3, w16 PSRAM, 1234944 multiplications, 36480 weights, 13117 us, layers that differ from plain C: 0
+STANDIN layers (normal first layer), us: 20515 1041 1456 396 649 231 732
+STANDIN layers (depthwise first layer), us: 7409 1057 1447 396 651 231 733
+STANDIN alone: mode 4, w32 PSRAM, 4042752 multiplications, 94464 weights, 29503 us, layers that differ from plain C: 0
+STANDIN layers (normal first layer), us: 40737 3127 3307 1593 2030 478 2714
+STANDIN layers (depthwise first layer), us: 14197 3130 3312 1593 2030 478 2715
+STANDIN alone: mode 5, w48 PSRAM, 8423424 multiplications, 173952 weights, 47219 us, layers that differ from plain C: 0
+STANDIN layers (normal first layer), us: 61024 4541 5468 2356 4234 1073 5287
+STANDIN layers (depthwise first layer), us: 20983 4545 5470 2360 4234 1073 5287
+STANDIN internal after: 66339 free, largest 31744
+
+prboom v2.5.0 (http://prboom.sourceforge.net/)
+Z_Init: level arena reserved (1024 KB)
+preinitgfxM_LoadDefaults: Load system defaults.
+ default file: prboom.cfg
+IWAD found: doom2.wad
+I (3117) i_system: doom2.wad @0x3c950000
+PrBoom (built Dec 28 2026), playing: DOOM Shareware
+PrBoom is released under the GNU General Public license v2.0.
+You are welcome to redistribute it under certain conditions.
+It comes with ABSOLUTELY NO WARRANTY. See the file COPYING for details.
+V_Init: allocate screens.
+D_InitNetGame: Checking for network game.
+W_Init: Init WADfiles.
+I (3127) i_system: doom2.wad @0x3c950000
+ adding doom2.wad
+I_Open: open doom2.gwa failed
+I (3127) i_system: prboom-plus.wad @0x3cd90000
+ adding prboom-plus.wad
+I_Open: open prboom-plus.gwa failed
+W_InitCache
+
+M_Init: Init miscellaneous info.
+R_Init: Init DOOM refresh daemon - 
+R_LoadTrigTables: Endianness...ok.
+R_InitData: Textures Flats Sprites Tranmap build [        ]........
+R_Init: R_InitPlanes R_InitLightTables R_InitSkyMap R_InitTranslationsTables R_InitPatches 
+P_Init: Init Playloop state.
+I_Init: Setting up machine state.
+DOOM buzzer: DP* sounds on GPIO2
+S_Init: Setting up sound.
+S_Init: default sfx volume 8
+HU_Init: Setting up heads up display.
+I_InitGraphics: 320x170
+I_UpdateVideoMode: 320x170
+V_InitMode: using 8 bit video mode
+I_SetRes: Using resolution 320x170
+ST_Init: Init status bar.
+I (5177) main_task: Returned from app_main()
+DOOM 3.5 fps, tics 5.1/s, shrink 2097 us, picture 4004 us, screen 25780 us (errors 0), free: internal 46 KB (largest 31), PSRAM 5476 KB
+BLOCK 0 mode 4 ms 5083 frames 27 work 7158 max 7468 runs 81 each 35364
+BLOCK 1 mode 4 ms 983 frames 33 work 7178 max 7463 runs 26 each 38003
+BLOCK 2 mode 4 ms 1013 frames 34 work 7175 max 7433 runs 27 each 37930
+BLOCK 3 mode 4 ms 983 frames 33 work 7176 max 7466 runs 25 each 38052
+G_DoPlayDemo: playing demo with doom/doom2 v1.9 compatibility
+DOOM 33.1 fps, tics 29.1/s, shrink 2228 us, picture 3988 us, screen 25778 us (errors 0), free: internal 46 KB (largest 31), PSRAM 5206 KB
+BLOCK 4 mode 4 ms 2294 frames 75 work 13810 max 111223 runs 61 each 37925
+BLOCK 5 mode 4 ms 903 frames 30 work 11663 max 13837 runs 21 each 42062
+BLOCK 6 mode 4 ms 993 frames 33 work 10183 max 13133 runs 24 each 41505
+BLOCK 7 mode 4 ms 995 frames 33 work 13736 max 26194 runs 23 each 43601
+BLOCK 8 mode 4 ms 997 frames 33 work 15026 max 20453 runs 23 each 44182
+DOOM 33.2 fps, tics 32.6/s, shrink 2175 us, picture 4017 us, screen 26039 us (errors 0), free: internal 46 KB (largest 31), PSRAM 5051 KB
+BLOCK 9 mode 4 ms 996 frames 33 work 12888 max 18921 runs 23 each 42919
+BLOCK 10 mode 4 ms 995 frames 33 work 13923 max 19556 runs 23 each 43258
+BLOCK 11 mode 4 ms 995 frames 33 work 15484 max 21492 runs 23 each 43835
+BLOCK 12 mode 4 ms 1025 frames 34 work 14105 max 18699 runs 23 each 43404
+BLOCK 13 mode 4 ms 995 frames 33 work 12239 max 16157 runs 24 each 42580
+DOOM 33.1 fps, tics 34.9/s, shrink 2156 us, picture 4031 us, screen 26084 us (errors 0), free: internal 46 KB (largest 31), PSRAM 4863 KB
+BLOCK 14 mode 4 ms 995 frames 33 work 12282 max 14814 runs 23 each 42419
+BLOCK 15 mode 4 ms 994 frames 33 work 12287 max 17666 runs 24 each 42268
+BLOCK 16 mode 4 ms 995 frames 33 work 12306 max 15948 runs 23 each 42512
+BLOCK 17 mode 4 ms 995 frames 33 work 12808 max 15240 runs 23 each 42603
+BLOCK 18 mode 4 ms 1025 frames 34 work 12568 max 15652 runs 25 each 42438
+DOOM 33.1 fps, tics 35.1/s, shrink 2194 us, picture 4029 us, screen 26069 us (errors 0), free: internal 46 KB (largest 31), PSRAM 4826 KB
+BLOCK 19 mode 4 ms 997 frames 33 work 12662 max 15191 runs 23 each 42812
+BLOCK 20 mode 4 ms 995 frames 33 work 11305 max 13405 runs 23 each 42266
+BLOCK 21 mode 4 ms 994 frames 33 work 12715 max 16423 runs 24 each 42908
+BLOCK 22 mode 4 ms 995 frames 33 work 14042 max 16212 runs 22 each 43892
+BLOCK 23 mode 4 ms 994 frames 33 work 12105 max 15606 runs 24 each 42641
+DOOM 33.1 fps, tics 34.9/s, shrink 2242 us, picture 4032 us, screen 26070 us (errors 0), free: internal 46 KB (largest 31), PSRAM 4789 KB
+BLOCK 24 mode 4 ms 996 frames 33 work 11768 max 14498 runs 23 each 42569
+BLOCK 25 mode 4 ms 1025 frames 34 work 13123 max 16678 runs 24 each 42876
+BLOCK 26 mode 4 ms 995 frames 33 work 14447 max 18072 runs 23 each 43779
+BLOCK 27 mode 4 ms 996 frames 33 work 15133 max 20967 runs 22 each 44420
+BLOCK 28 mode 4 ms 995 frames 33 work 13809 max 16855 runs 23 each 43614
+DOOM 33.1 fps, tics 34.9/s, shrink 2272 us, picture 4037 us, screen 26080 us (errors 0), free: internal 46 KB (largest 31), PSRAM 4734 KB
+BLOCK 29 mode 4 ms 997 frames 33 work 13986 max 18321 runs 23 each 43771
+BLOCK 30 mode 4 ms 995 frames 33 work 13897 max 17181 runs 23 each 43525
+BLOCK 31 mode 4 ms 995 frames 33 work 11767 max 15265 runs 23 each 42655
+BLOCK 32 mode 4 ms 1024 frames 34 work 13791 max 18741 runs 24 each 43086
+BLOCK 33 mode 4 ms 994 frames 33 work 15583 max 20178 runs 22 each 44335
+DOOM 33.1 fps, tics 34.9/s, shrink 2149 us, picture 4026 us, screen 26077 us (errors 0), free: internal 46 KB (largest 31), PSRAM 4704 KB
+BLOCK 34 mode 4 ms 997 frames 33 work 14354 max 17506 runs 23 each 43619
+BLOCK 35 mode 4 ms 995 frames 33 work 14965 max 20116 runs 23 each 43975
+BLOCK 36 mode 4 ms 994 frames 33 work 16561 max 20213 runs 22 each 45091
+BLOCK 37 mode 4 ms 995 frames 33 work 16480 max 20139 runs 22 each 45252
+BLOCK 38 mode 4 ms 995 frames 33 work 16552 max 20375 runs 22 each 45269
+DOOM 33.1 fps, tics 35.1/s, shrink 2255 us, picture 4018 us, screen 26090 us (errors 0), free: internal 46 KB (largest 31), PSRAM 4641 KB
+BLOCK 39 mode 4 ms 1027 frames 34 work 16834 max 22416 runs 22 each 45308
+BLOCK 40 mode 4 ms 995 frames 33 work 17067 max 20020 runs 22 each 45222
+RUN 5
+DOOM screen at 0x3C, 400 kHz
+STANDIN internal before: 145343 free, largest 51200
+STANDIN scratch 32944 bytes; widest net that fits in fast memory: w8
+STANDIN alone: mode 1, w8 internal, 420864 multiplications, 15568 weights, 6158 us, layers that differ from plain C: 0
+STANDIN layers (normal first layer), us: 10205 923 613 201 274 108 178
+STANDIN layers (depthwise first layer), us: 3879 925 623 216 283 109 178
+STANDIN alone: mode 3, w16 PSRAM, 1234944 multiplications, 36480 weights, 13117 us, layers that differ from plain C: 0
+STANDIN layers (normal first layer), us: 20516 1040 1457 395 649 231 732
+STANDIN layers (depthwise first layer), us: 7409 1056 1446 396 650 231 733
+STANDIN alone: mode 4, w32 PSRAM, 4042752 multiplications, 94464 weights, 29503 us, layers that differ from plain C: 0
+STANDIN layers (normal first layer), us: 40737 3126 3307 1593 2030 478 2715
+STANDIN layers (depthwise first layer), us: 14198 3129 3312 1592 2029 478 2714
+STANDIN alone: mode 5, w48 PSRAM, 8423424 multiplications, 173952 weights, 47219 us, layers that differ from plain C: 0
+STANDIN layers (normal first layer), us: 61024 4541 5468 2357 4234 1073 5287
+STANDIN layers (depthwise first layer), us: 20982 4546 5470 2361 4234 1073 5287
+STANDIN internal after: 66339 free, largest 31744
+
+prboom v2.5.0 (http://prboom.sourceforge.net/)
+Z_Init: level arena reserved (1024 KB)
+preinitgfxM_LoadDefaults: Load system defaults.
+ default file: prboom.cfg
+IWAD found: doom2.wad
+I (3118) i_system: doom2.wad @0x3c950000
+PrBoom (built Dec 28 2026), playing: DOOM Shareware
+PrBoom is released under the GNU General Public license v2.0.
+You are welcome to redistribute it under certain conditions.
+It comes with ABSOLUTELY NO WARRANTY. See the file COPYING for details.
+V_Init: allocate screens.
+D_InitNetGame: Checking for network game.
+W_Init: Init WADfiles.
+I (3118) i_system: doom2.wad @0x3c950000
+ adding doom2.wad
+I_Open: open doom2.gwa failed
+I (3128) i_system: prboom-plus.wad @0x3cd90000
+ adding prboom-plus.wad
+I_Open: open prboom-plus.gwa failed
+W_InitCache
+
+M_Init: Init miscellaneous info.
+R_Init: Init DOOM refresh daemon - 
+R_LoadTrigTables: Endianness...ok.
+R_InitData: Textures Flats Sprites Tranmap build [        ]........
+R_Init: R_InitPlanes R_InitLightTables R_InitSkyMap R_InitTranslationsTables R_InitPatches 
+P_Init: Init Playloop state.
+I_Init: Setting up machine state.
+DOOM buzzer: DP* sounds on GPIO2
+S_Init: Setting up sound.
+S_Init: default sfx volume 8
+HU_Init: Setting up heads up display.
+I_InitGraphics: 320x170
+I_UpdateVideoMode: 320x170
+V_InitMode: using 8 bit video mode
+I_SetRes: Using resolution 320x170
+ST_Init: Init status bar.
+I (5168) main_task: Returned from app_main()
+DOOM 3.7 fps, tics 5.3/s, shrink 2092 us, picture 4000 us, screen 25768 us (errors 0), free: internal 46 KB (largest 31), PSRAM 5476 KB
+BLOCK 0 mode 5 ms 5040 frames 26 work 7164 max 7456 runs 50 each 56167
+BLOCK 1 mode 5 ms 1012 frames 34 work 7184 max 7570 runs 17 each 60944
+BLOCK 2 mode 5 ms 982 frames 33 work 7131 max 7575 runs 16 each 60929
+BLOCK 3 mode 5 ms 1012 frames 34 work 7139 max 7549 runs 16 each 60892
+G_DoPlayDemo: playing demo with doom/doom2 v1.9 compatibility
+DOOM 33.1 fps, tics 28.9/s, shrink 2151 us, picture 3987 us, screen 25767 us (errors 0), free: internal 46 KB (largest 31), PSRAM 5206 KB
+BLOCK 4 mode 5 ms 2291 frames 75 work 10878 max 108994 runs 38 each 60435
+BLOCK 5 mode 5 ms 872 frames 29 work 11897 max 14339 runs 13 each 68114
+BLOCK 6 mode 5 ms 1022 frames 34 work 10307 max 14350 runs 15 each 66506
+BLOCK 7 mode 5 ms 995 frames 33 work 13907 max 24105 runs 15 each 70262
+BLOCK 8 mode 5 ms 997 frames 33 work 15161 max 24857 runs 14 each 71313
+DOOM 33.2 fps, tics 32.8/s, shrink 2125 us, picture 4017 us, screen 26029 us (errors 0), free: internal 46 KB (largest 31), PSRAM 5043 KB
+BLOCK 9 mode 5 ms 996 frames 33 work 13139 max 19286 runs 14 each 69757
+BLOCK 10 mode 5 ms 995 frames 33 work 14235 max 20055 runs 14 each 70241
+BLOCK 11 mode 5 ms 995 frames 33 work 15510 max 19643 runs 14 each 70617
+BLOCK 12 mode 5 ms 995 frames 33 work 14540 max 19402 runs 14 each 70616
+BLOCK 13 mode 5 ms 1024 frames 34 work 12325 max 15740 runs 15 each 68521
+DOOM 33.1 fps, tics 35.1/s, shrink 2093 us, picture 4030 us, screen 26075 us (errors 0), free: internal 46 KB (largest 31), PSRAM 4863 KB
+BLOCK 14 mode 5 ms 995 frames 33 work 12384 max 16493 runs 15 each 68127
+BLOCK 15 mode 5 ms 993 frames 33 work 12382 max 15795 runs 14 each 67908
+BLOCK 16 mode 5 ms 994 frames 33 work 12465 max 15279 runs 15 each 68336
+BLOCK 17 mode 5 ms 994 frames 33 work 12915 max 15336 runs 14 each 68594
+BLOCK 18 mode 5 ms 994 frames 33 work 12788 max 17089 runs 15 each 68590
+DOOM 33.1 fps, tics 34.9/s, shrink 2172 us, picture 4028 us, screen 26055 us (errors 0), free: internal 46 KB (largest 31), PSRAM 4826 KB
+BLOCK 19 mode 5 ms 1026 frames 34 work 12830 max 14315 runs 15 each 68972
+BLOCK 20 mode 5 ms 995 frames 33 work 11429 max 13835 runs 15 each 67742
+BLOCK 21 mode 5 ms 994 frames 33 work 12920 max 19065 runs 14 each 69902
+BLOCK 22 mode 5 ms 995 frames 33 work 14323 max 17425 runs 14 each 70887
+BLOCK 23 mode 5 ms 994 frames 33 work 12228 max 16491 runs 14 each 68783
+DOOM 33.1 fps, tics 34.9/s, shrink 2275 us, picture 4032 us, screen 26059 us (errors 0), free: internal 46 KB (largest 31), PSRAM 4789 KB
+BLOCK 24 mode 5 ms 996 frames 33 work 11973 max 13701 runs 15 each 68464
+BLOCK 25 mode 5 ms 1025 frames 34 work 13373 max 17080 runs 15 each 69123
+BLOCK 26 mode 5 ms 995 frames 33 work 14553 max 20892 runs 14 each 70631
+BLOCK 27 mode 5 ms 996 frames 33 work 15382 max 20264 runs 14 each 71778
+BLOCK 28 mode 5 ms 994 frames 33 work 13989 max 16995 runs 14 each 70667
+DOOM 33.1 fps, tics 34.9/s, shrink 2243 us, picture 4036 us, screen 26071 us (errors 0), free: internal 46 KB (largest 31), PSRAM 4734 KB
+BLOCK 29 mode 5 ms 996 frames 33 work 13986 max 18882 runs 14 each 70416
+BLOCK 30 mode 5 ms 995 frames 33 work 14117 max 17087 runs 14 each 70402
+BLOCK 31 mode 5 ms 994 frames 33 work 12016 max 16313 runs 14 each 68763
+BLOCK 32 mode 5 ms 1024 frames 34 work 13852 max 17761 runs 15 each 69430
+BLOCK 33 mode 5 ms 994 frames 33 work 15812 max 19094 runs 14 each 71600
+DOOM 33.1 fps, tics 34.9/s, shrink 2131 us, picture 4025 us, screen 26063 us (errors 0), free: internal 46 KB (largest 31), PSRAM 4704 KB
+BLOCK 34 mode 5 ms 996 frames 33 work 14462 max 16895 runs 14 each 70482
+BLOCK 35 mode 5 ms 994 frames 33 work 15099 max 18361 runs 14 each 71056
+BLOCK 36 mode 5 ms 994 frames 33 work 16848 max 19240 runs 14 each 73049
+BLOCK 37 mode 5 ms 994 frames 33 work 16615 max 20775 runs 13 each 72724
+BLOCK 38 mode 5 ms 1024 frames 34 work 16692 max 19924 runs 14 each 73147
+DOOM 33.1 fps, tics 35.1/s, shrink 2167 us, picture 4016 us, screen 26075 us (errors 0), free: internal 46 KB (largest 31), PSRAM 4641 KB
+BLOCK 39 mode 5 ms 996 frames 33 work 17220 max 22813 runs 14 each 73614
+BLOCK 40 mode 5 ms 994 frames 33 work 17470 max 22559 runs 14 each 73464
+RUN 0
+DOOM screen at 0x3C, 400 kHz
+STANDIN internal before: 145343 free, largest 51200
+STANDIN scratch 32944 bytes; widest net that fits in fast memory: w8
+STANDIN alone: mode 1, w8 internal, 420864 multiplications, 15568 weights, 6158 us, layers that differ from plain C: 0
+STANDIN layers (normal first layer), us: 10207 923 613 201 275 108 178
+STANDIN layers (depthwise first layer), us: 3879 924 624 215 283 109 178
+STANDIN alone: mode 3, w16 PSRAM, 1234944 multiplications, 36480 weights, 13115 us, layers that differ from plain C: 0
+STANDIN layers (normal first layer), us: 20533 1043 1457 395 650 230 732
+STANDIN layers (depthwise first layer), us: 7410 1054 1446 396 650 231 733
+STANDIN alone: mode 4, w32 PSRAM, 4042752 multiplications, 94464 weights, 29503 us, layers that differ from plain C: 0
+STANDIN layers (normal first layer), us: 40737 3127 3307 1592 2029 478 2714
+STANDIN layers (depthwise first layer), us: 14197 3129 3312 1593 2030 478 2715
+STANDIN alone: mode 5, w48 PSRAM, 8423424 multiplications, 173952 weights, 47218 us, layers that differ from plain C: 0
+STANDIN layers (normal first layer), us: 61025 4541 5468 2356 4234 1073 5288
+STANDIN layers (depthwise first layer), us: 20983 4548 5471 2361 4234 1073 5287
+STANDIN internal after: 66339 free, largest 31744
+
+prboom v2.5.0 (http://prboom.sourceforge.net/)
+Z_Init: level arena reserved (1024 KB)
+preinitgfxM_LoadDefaults: Load system defaults.
+ default file: prboom.cfg
+IWAD found: doom2.wad
+I (3117) i_system: doom2.wad @0x3c950000
+PrBoom (built Dec 28 2026), playing: DOOM Shareware
+PrBoom is released under the GNU General Public license v2.0.
+You are welcome to redistribute it under certain conditions.
+It comes with ABSOLUTELY NO WARRANTY. See the file COPYING for details.
+V_Init: allocate screens.
+D_InitNetGame: Checking for network game.
+W_Init: Init WADfiles.
+I (3127) i_system: doom2.wad @0x3c950000
+ adding doom2.wad
+I_Open: open doom2.gwa failed
+I (3127) i_system: prboom-plus.wad @0x3cd90000
+ adding prboom-plus.wad
+I_Open: open prboom-plus.gwa failed
+W_InitCache
+
+M_Init: Init miscellaneous info.
+R_Init: Init DOOM refresh daemon - 
+R_LoadTrigTables: Endianness...ok.
+R_InitData: Textures Flats Sprites Tranmap build [        ]........
+R_Init: R_InitPlanes R_InitLightTables R_InitSkyMap R_InitTranslationsTables R_InitPatches 
+P_Init: Init Playloop state.
+I_Init: Setting up machine state.
+DOOM buzzer: DP* sounds on GPIO2
+S_Init: Setting up sound.
+S_Init: default sfx volume 8
+HU_Init: Setting up heads up display.
+I_InitGraphics: 320x170
+I_UpdateVideoMode: 320x170
+V_InitMode: using 8 bit video mode
+I_SetRes: Using resolution 320x170
+ST_Init: Init status bar.
+I (4897) main_task: Returned from app_main()
+BLOCK 0 mode 0 ms 4780 frames 27 work 6298 max 6453 runs 0 each 0
+DOOM 5.5 fps, tics 7.1/s, shrink 2059 us, picture 3994 us, screen 25659 us (errors 0), free: internal 46 KB (largest 31), PSRAM 5476 KB
+BLOCK 1 mode 0 ms 1009 frames 34 work 6294 max 6321 runs 0 each 0
+BLOCK 2 mode 0 ms 978 frames 33 work 6293 max 6325 runs 0 each 0
+BLOCK 3 mode 0 ms 1008 frames 34 work 6293 max 6321 runs 0 each 0
+G_DoPlayDemo: playing demo with doom/doom2 v1.9 compatibility
+DOOM 33.4 fps, tics 27.0/s, shrink 2040 us, picture 3983 us, screen 25659 us (errors 0), free: internal 46 KB (largest 31), PSRAM 5206 KB
+BLOCK 4 mode 0 ms 2260 frames 75 work 11139 max 86352 runs 0 each 0
+BLOCK 5 mode 0 ms 896 frames 30 work 9187 max 10430 runs 0 each 0
+BLOCK 6 mode 0 ms 986 frames 33 work 7915 max 10177 runs 0 each 0
+BLOCK 7 mode 0 ms 988 frames 33 work 10670 max 20866 runs 0 each 0
+BLOCK 8 mode 0 ms 1020 frames 34 work 11574 max 19034 runs 0 each 0
+DOOM 33.3 fps, tics 34.9/s, shrink 2085 us, picture 4016 us, screen 25875 us (errors 0), free: internal 46 KB (largest 31), PSRAM 5025 KB
+BLOCK 9 mode 0 ms 990 frames 33 work 10117 max 13577 runs 0 each 0
+BLOCK 10 mode 0 ms 989 frames 33 work 10891 max 13762 runs 0 each 0
+BLOCK 11 mode 0 ms 1019 frames 34 work 12120 max 16420 runs 0 each 0
+BLOCK 12 mode 0 ms 989 frames 33 work 11172 max 14246 runs 0 each 0
+BLOCK 13 mode 0 ms 1018 frames 34 work 9595 max 11512 runs 0 each 0
+DOOM 33.3 fps, tics 34.9/s, shrink 2071 us, picture 4027 us, screen 25897 us (errors 0), free: internal 46 KB (largest 31), PSRAM 4860 KB
+BLOCK 14 mode 0 ms 989 frames 33 work 9764 max 11504 runs 0 each 0
+BLOCK 15 mode 0 ms 988 frames 33 work 9681 max 11875 runs 0 each 0
+BLOCK 16 mode 0 ms 1018 frames 34 work 9643 max 11130 runs 0 each 0
+BLOCK 17 mode 0 ms 988 frames 33 work 10021 max 11708 runs 0 each 0
+BLOCK 18 mode 0 ms 989 frames 33 work 9974 max 11988 runs 0 each 0
+DOOM 33.3 fps, tics 34.9/s, shrink 2083 us, picture 4028 us, screen 25889 us (errors 0), free: internal 46 KB (largest 31), PSRAM 4815 KB
+BLOCK 19 mode 0 ms 1020 frames 34 work 9973 max 11916 runs 0 each 0
+BLOCK 20 mode 0 ms 988 frames 33 work 8877 max 11139 runs 0 each 0
+BLOCK 21 mode 0 ms 989 frames 33 work 9894 max 13491 runs 0 each 0
+BLOCK 22 mode 0 ms 1019 frames 34 work 10949 max 11704 runs 0 each 0
+BLOCK 23 mode 0 ms 988 frames 33 work 9386 max 10995 runs 0 each 0
+DOOM 33.3 fps, tics 34.9/s, shrink 2091 us, picture 4027 us, screen 25892 us (errors 0), free: internal 46 KB (largest 31), PSRAM 4789 KB
+BLOCK 24 mode 0 ms 990 frames 33 work 9171 max 12353 runs 0 each 0
+BLOCK 25 mode 0 ms 1018 frames 34 work 10261 max 11807 runs 0 each 0
+BLOCK 26 mode 0 ms 989 frames 33 work 11243 max 14057 runs 0 each 0
+BLOCK 27 mode 0 ms 1020 frames 34 work 11735 max 14118 runs 0 each 0
+BLOCK 28 mode 0 ms 989 frames 33 work 10656 max 12589 runs 0 each 0
+DOOM 33.3 fps, tics 35.1/s, shrink 2056 us, picture 4034 us, screen 25899 us (errors 0), free: internal 46 KB (largest 31), PSRAM 4728 KB
+BLOCK 29 mode 0 ms 991 frames 33 work 10815 max 13612 runs 0 each 0
+BLOCK 30 mode 0 ms 990 frames 33 work 10871 max 12568 runs 0 each 0
+BLOCK 31 mode 0 ms 1018 frames 34 work 9130 max 10014 runs 0 each 0
+BLOCK 32 mode 0 ms 988 frames 33 work 10895 max 13367 runs 0 each 0
+BLOCK 33 mode 0 ms 1018 frames 34 work 12128 max 14709 runs 0 each 0
+DOOM 33.3 fps, tics 34.9/s, shrink 2047 us, picture 4026 us, screen 25895 us (errors 0), free: internal 46 KB (largest 31), PSRAM 4699 KB
+BLOCK 34 mode 0 ms 990 frames 33 work 11201 max 13908 runs 0 each 0
+BLOCK 35 mode 0 ms 989 frames 33 work 11651 max 14504 runs 0 each 0
+BLOCK 36 mode 0 ms 1018 frames 34 work 12867 max 14458 runs 0 each 0
+BLOCK 37 mode 0 ms 988 frames 33 work 12716 max 14015 runs 0 each 0
+BLOCK 38 mode 0 ms 989 frames 33 work 12825 max 14910 runs 0 each 0
+DOOM 33.3 fps, tics 34.9/s, shrink 2049 us, picture 4011 us, screen 25906 us (errors 0), free: internal 46 KB (largest 31), PSRAM 4637 KB
+BLOCK 39 mode 0 ms 1020 frames 34 work 13209 max 15262 runs 0 each 0
+BLOCK 40 mode 0 ms 989 frames 33 work 13425 max 15586 runs 0 each 0

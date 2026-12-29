@@ -23,6 +23,7 @@ caveats. If you run something, post your numbers under the video. That's the fun
 | 53 | This $5 Chip Plays Chess. It Never Thinks Ahead. | [`53-tinypawn-chess`](53-tinypawn-chess) | TinyPawn against a look-ahead rival on the same ESP32-S3 |
 | 55 | I Put a Worm's Brain on a $5 Chip. It Ran the Wrong Way. | [`55-worm-brain`](55-worm-brain) | C. elegans wiring map running on an ESP32-S3, with a poke-the-worm page and shuffle tests |
 | 56 | I Taught Two AI Drones to Play Tag | [`56-drone-tag`](56-drone-tag) | Two AI drones learn tag by self-play in simulation, then both brains play the final on an ESP32-S3 |
+| 59 | I Put a Worm and a Fly in Doom | [`59-doom-plays-itself`](59-doom-plays-itself) | Doom on an ESP32-S3 with an OLED, played by dice, a worm's wiring, a fly's escape cells and two small trained nets; also runs on a Mac |
 
 ## Layout
 

@@ -1,0 +1,2 @@
+insider   100 rounds: alive mean  55.1 s, median  50.5, 23.7 to 120.0, full two minutes 2; kills 2.77 a round; hits 2902 of 11420 shots
+eyes      100 rounds: alive mean  39.5 s, median  32.3, 13.9 to 113.1, full two minutes 0; kills 1.10 a round; hits 1702 of 9433 shots

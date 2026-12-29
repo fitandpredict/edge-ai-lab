@@ -1,0 +1,6 @@
+# Name,  Type, SubType, Offset,   Size
+# app, the two game files, then 9.25 MB kept free for the players' brains
+factory, app,  factory, 0x10000,  0x1F0000
+iwad,    66,   6,       0x200000, 0x440000
+pwad,    66,   7,       0x640000, 0x70000
+brains,  66,   8,       0x6B0000, 0x950000
